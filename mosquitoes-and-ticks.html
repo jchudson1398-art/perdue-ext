@@ -14,6 +14,22 @@ a{color:#5A1A20}a:hover{color:#B3262F}
 h1,h2,h3{font-family:'Zilla Slab',Georgia,serif;margin:0}
 p{margin:0}
 summary{cursor:pointer;font-weight:700;font-size:17px;color:#5A1A20;padding:16px 0}
+.tt-ov{position:fixed;inset:0;z-index:60;background:rgba(30,8,11,.62);align-items:center;justify-content:center;padding:20px;overflow:auto}
+.tt-box{position:relative;width:100%;max-width:440px;background:#FFFDF8;border-radius:18px;border-top:8px solid #FFD200;padding:26px 26px 20px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.4);animation:ttin .45s cubic-bezier(.2,1.4,.4,1)}
+@keyframes ttin{0%{transform:scale(.6) rotate(-4deg);opacity:0}100%{transform:none;opacity:1}}
+.tt-clock{width:150px;height:150px;animation:ttshake 1s steps(2) infinite}
+@keyframes ttshake{0%{transform:rotate(-2.5deg)}100%{transform:rotate(2.5deg)}}
+.tt-sec{transform-origin:100px 100px;animation:ttspin 6s steps(60) infinite}
+.tt-min{transform-origin:100px 100px;animation:ttspin 36s linear infinite}
+.tt-hr{transform-origin:100px 100px;transform:rotate(-60deg)}
+@keyframes ttspin{to{transform:rotate(360deg)}}
+.tt-tick{position:absolute;top:118px;left:calc(50% + 46px);width:64px;height:auto;border-radius:50%;transform:rotate(18deg);mix-blend-mode:multiply}
+.tt-h{font-family:'Zilla Slab',Georgia,serif;font-size:38px;line-height:1.05;color:#5A1A20;margin:0}
+.tt-p{font-size:16px;line-height:1.5;color:#4A473F;margin:0}
+.tt-call{background:#FFD200;color:#5A1A20;border:2px solid #5A1A20;text-decoration:none;font-weight:700;padding:14px 26px;border-radius:8px;font-size:17px;margin-top:4px}
+.tt-no{background:none;border:0;color:#5E5A4F;font:600 14px Inter,system-ui,sans-serif;text-decoration:underline;cursor:pointer;padding:4px}
+.tt-x{position:absolute;top:10px;right:12px;width:34px;height:34px;border-radius:50%;border:0;background:#F1E4DC;color:#5A1A20;font-size:16px;cursor:pointer}
+.tt-src{font-size:11.5px;color:#8A8478;margin:0}
 </style>
 </head>
 <body>
@@ -100,6 +116,48 @@ summary{cursor:pointer;font-weight:700;font-size:17px;color:#5A1A20;padding:16px
 <div style="display: flex; flex-direction: column; gap: 6px"><strong style="color: #FFFFFF">Service area</strong><span>Roanoke · Salem · Vinton · Cave Spring · [MORE TOWNS]</span></div>
 </div>
 </footer>
+<div class="tt-ov" data-dc-ref role="dialog" aria-modal="true" aria-label="Time's a tickin'" style="display: none">
+<div class="tt-box">
+<button type="button" class="tt-x" data-tt-close aria-label="Close">&#10005;</button>
+<svg class="tt-clock" viewBox="0 0 200 200" aria-hidden="true">
+<circle cx="100" cy="100" r="92" fill="#FFD200" stroke="#5A1A20" stroke-width="6"/><circle cx="100" cy="100" r="78" fill="#FFFDF8" stroke="#5A1A20" stroke-width="3"/>
+<path d="M100 100 L100 22 A78 78 0 0 1 100 178 A78 78 0 0 1 100 22 Z" fill="none"/>
+<path d="M100 100 L100 22 A78 78 0 1 1 99.9 22 Z" fill="#9C2530" opacity="0.14"/>
+<line x1="100" y1="22" x2="100" y2="34" stroke="#5A1A20" stroke-width="4" stroke-linecap="round" transform="rotate(0 100 100)"/><line x1="100" y1="26" x2="100" y2="34" stroke="#5A1A20" stroke-width="2" stroke-linecap="round" transform="rotate(30 100 100)"/><line x1="100" y1="26" x2="100" y2="34" stroke="#5A1A20" stroke-width="2" stroke-linecap="round" transform="rotate(60 100 100)"/><line x1="100" y1="22" x2="100" y2="34" stroke="#5A1A20" stroke-width="4" stroke-linecap="round" transform="rotate(90 100 100)"/><line x1="100" y1="26" x2="100" y2="34" stroke="#5A1A20" stroke-width="2" stroke-linecap="round" transform="rotate(120 100 100)"/><line x1="100" y1="26" x2="100" y2="34" stroke="#5A1A20" stroke-width="2" stroke-linecap="round" transform="rotate(150 100 100)"/><line x1="100" y1="22" x2="100" y2="34" stroke="#5A1A20" stroke-width="4" stroke-linecap="round" transform="rotate(180 100 100)"/><line x1="100" y1="26" x2="100" y2="34" stroke="#5A1A20" stroke-width="2" stroke-linecap="round" transform="rotate(210 100 100)"/><line x1="100" y1="26" x2="100" y2="34" stroke="#5A1A20" stroke-width="2" stroke-linecap="round" transform="rotate(240 100 100)"/><line x1="100" y1="22" x2="100" y2="34" stroke="#5A1A20" stroke-width="4" stroke-linecap="round" transform="rotate(270 100 100)"/><line x1="100" y1="26" x2="100" y2="34" stroke="#5A1A20" stroke-width="2" stroke-linecap="round" transform="rotate(300 100 100)"/><line x1="100" y1="26" x2="100" y2="34" stroke="#5A1A20" stroke-width="2" stroke-linecap="round" transform="rotate(330 100 100)"/>
+<text x="100" y="150" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" fill="#9C2530">24 HRS</text>
+<line class="tt-hr" x1="100" y1="100" x2="100" y2="58" stroke="#5A1A20" stroke-width="7" stroke-linecap="round"/>
+<line class="tt-min" x1="100" y1="100" x2="100" y2="36" stroke="#5A1A20" stroke-width="4.5" stroke-linecap="round"/>
+<line class="tt-sec" x1="100" y1="112" x2="100" y2="30" stroke="#9C2530" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="100" cy="100" r="7" fill="#5A1A20"/>
+</svg>
+<img class="tt-tick" src="/img/56345a452056479c25a279664555361a.jpg" alt="">
+<h2 class="tt-h">Time's a tickin'!</h2>
+<p class="tt-p">In most cases a tick has to stay attached for <strong>more than 24 hours</strong> before it can pass on Lyme disease. Check yourself, your kids and your pets after time outdoors, and remove any tick right away.</p>
+<p class="tt-p" style="font-weight: 600; color: #22261F">Better yet, stop them before they reach you. Book your yard treatment now.</p>
+<a class="tt-call" href="tel:5409898188">Call (540) 989-8188</a>
+<button type="button" class="tt-no" data-tt-close>No thanks</button>
+<p class="tt-src">24-hour figure: CDC, How Lyme Disease Spreads.</p>
 </div>
+</div>
+</div>
+<script>class DCLogic{}
+class Component extends DCLogic {
+  componentDidMount() {
+    const close = () => { if (this._tt) this._tt.style.display = 'none'; };
+    this._on = (e) => {
+      const ov = this._tt; if (!ov || this._shown) return;
+      let sc = document.scrollingElement || document.documentElement;
+      if (e && e.target && e.target.nodeType === 1) { if (e.target.contains(ov)) sc = e.target; else return; }
+      const max = sc.scrollHeight - sc.clientHeight; if (max < 200) return;
+      // pops up once, about a third of the way down the page
+      if (sc.scrollTop > Math.min(1500, max * 0.33)) { this._shown = true; ov.style.display = 'flex'; }
+    };
+    document.addEventListener('scroll', this._on, true);
+    setTimeout(() => { const ov = this._tt; if (!ov) return; ov.addEventListener('click', (ev) => { if (ev.target === ov || ev.target.closest('[data-tt-close]')) close(); }); }, 0);
+  }
+  componentWillUnmount() { document.removeEventListener('scroll', this._on, true); }
+  renderVals() { return { setTt: (el) => { this._tt = el; } }; }
+}
+(function(){var c=new Component();c.props={};c.state={};c.setState=function(){};c.renderVals().setTt(document.querySelector("[data-dc-ref]"));c.componentDidMount();})();</script>
 </body>
 </html>
