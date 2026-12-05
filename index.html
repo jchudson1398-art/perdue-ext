@@ -28,6 +28,31 @@ p{margin:0}
 @keyframes modalin{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
 @keyframes bugpop{from{transform:scale(0) translateY(80px)}to{transform:none}}
 @media(max-width:820px){#pestgrid{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:10px !important}#pestgrid>a:not(#browse){padding:12px !important;gap:8px !important}#pestgrid>a:not(#browse) img{height:110px !important}#pestgrid>a:not(#browse) h3{font-size:17px !important}#pestgrid>a:not(#browse) p{font-size:13px !important;line-height:1.4 !important}#pestgrid>a:not(#browse)>span{font-size:11px !important}#pestgrid>a:not(#browse)>span:last-child{font-size:12.5px !important}#truckphoto{height:300px !important;object-position:16% 62% !important}.bug{width:72px;height:70px}.bug-no{left:-12px;top:-12px;width:96px;height:96px}}
+.tf{position:relative;padding:48px;margin:34px 30px 0;transition:padding .8s ease,margin .8s ease}
+.tf-split{display:none}
+.tf-c{overflow:hidden;border-radius:12px;border:1px solid #E4DACB;background:#FBF3EA;box-shadow:0 6px 18px rgba(60,30,10,.14)}
+.tf-c img{display:block;max-width:none;height:auto;width:calc(100% / var(--w));margin-left:calc(-100% * var(--x) / var(--w))}
+@keyframes tfgrow{0%{transform:scale(.5);opacity:.3}100%{transform:scale(1);opacity:1}}
+@media (max-width:760px){.tf{margin:30px 0 0}.tf.tf-open{padding:0;margin:14px calc(12px - var(--tfpad,24px)) 0}.tf.tf-open .tf-dust,.tf.tf-open .tf-puff,.tf.tf-open .tf-p,.tf.tf-open>img{display:none !important}.tf.tf-open .tf-split{display:flex;flex-direction:column;gap:12px;transform-origin:50% 0;animation:tfgrow .8s cubic-bezier(.2,.8,.3,1)}}
+.tf-p{position:absolute;z-index:2;will-change:transform}
+.tf-wt,.tf-wb,.tf-wl{background-size:100% 100%;background-repeat:no-repeat;filter:drop-shadow(0 4px 4px rgba(40,20,5,.45))}
+.tf-wt{background-image:url(/img/3c969640f400033dc16e985f635b4242.webp);z-index:3}
+.tf-wb{background-image:url(/img/0a9b8dae1f41066efe7f4e26a24176d3.webp);z-index:3}
+.tf-wl{background-image:url(/img/6ead1f2ec7ab47ea79feb6fb8714d3fa.webp)}
+.tf-rope{position:absolute;top:-8px;width:64px;height:64px;overflow:visible;filter:drop-shadow(0 1px 1px rgba(30,15,5,.5))}
+.tf-t{position:absolute;background-image:url(/img/474d1b5c98fdf89ccbabaebd8eb4465c.webp);background-repeat:no-repeat;transition:opacity .35s,transform .45s ease-in}
+.tf-t.b1{clip-path:var(--bite)}
+.tf-t.b2{opacity:0;transform:translateY(34px) scale(.6) rotate(18deg)}
+.tf-s{position:absolute;top:0;height:100%;--p:0px;background-image:url(/img/8e87e52646bfaf9cd6f246cde4a4f589.webp);background-size:48px 100%;background-repeat:no-repeat}
+.tf-sd{-webkit-mask-image:linear-gradient(180deg,transparent calc(var(--p) - 16px),#000 var(--p));mask-image:linear-gradient(180deg,transparent calc(var(--p) - 16px),#000 var(--p))}
+.tf-su{-webkit-mask-image:linear-gradient(0deg,transparent calc(var(--p) - 16px),#000 var(--p));mask-image:linear-gradient(0deg,transparent calc(var(--p) - 16px),#000 var(--p))}
+.tf-spr{position:absolute;left:0;top:0;opacity:0;pointer-events:none;z-index:4;will-change:transform}
+.tf-wing{width:22px;height:8px;border-radius:50%;background:rgba(240,232,215,.85);border:1px solid #A8997E}
+.tf-fr{position:absolute;left:0;top:0;width:0;height:0;z-index:4;opacity:0;pointer-events:none}
+.tf-fr i{position:absolute;top:0;width:3px;height:3px;border-radius:50%;background:#C9A476;box-shadow:0 0 0 .5px rgba(90,60,25,.5);animation:tffr 1s linear infinite}
+@keyframes tffr{0%{transform:translate(0,0);opacity:1}100%{transform:translate(6px,70px);opacity:0}}
+.tf-puff{position:absolute;right:-70px;width:190px;top:-40px;bottom:-40px;z-index:5;pointer-events:none;opacity:0;background:radial-gradient(ellipse at 50% 50%,rgba(205,172,128,.95) 0%,rgba(214,186,146,.7) 35%,rgba(214,186,146,0) 70%);filter:blur(6px)}
+.tf-dust{position:absolute;right:-34px;width:160px;bottom:-14px;height:30px;z-index:2;background:radial-gradient(ellipse at 50% 100%,#B98B5A 0%,#C9A476 45%,rgba(201,164,118,0) 72%);transform-origin:50% 100%;opacity:0}
 </style>
 </head>
 <body>
@@ -163,7 +188,51 @@ p{margin:0}
 
 <section style="max-width: 1200px; margin: 0 auto; padding: 20px 24px 60px">
 <h2 style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Flying ant or termite swarmer?</h2>
-<img src="/img/76d00a3380d85e4267bd2c1655d7a166.jpg" alt="Look-alike check: flying ant or termite swarmer? A termite swarmer has straight antennae, a thick waist with no pinch, and two pairs of wings of equal length. A flying ant has bent, elbowed antennae, a pinched narrow waist, and front wings longer than the back wings." style="display: block; width: 100%; height: auto; border-radius: 14px">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<div class="tf" ref="{{ setTf }}">
+<div class="tf-p tf-wt" data-p="top" aria-hidden="true" style="left: -30px; right: -30px; top: 0; height: 48px; transform-origin: 54px 24px"><svg class="tf-rope" viewBox="0 0 64 64" style="left: 22px"><g fill="none" stroke-linecap="round"><g stroke="#5E3F1C" stroke-width="7"><line x1="11" y1="23" x2="41" y2="53"/><line x1="14" y1="14" x2="50" y2="50"/><line x1="23" y1="11" x2="53" y2="41"/><line x1="53" y1="23" x2="23" y2="53"/><line x1="50" y1="14" x2="14" y2="50"/><line x1="41" y1="11" x2="11" y2="41"/></g><g stroke="#D8B77E" stroke-width="4.6"><line x1="11" y1="23" x2="41" y2="53"/><line x1="14" y1="14" x2="50" y2="50"/><line x1="23" y1="11" x2="53" y2="41"/><line x1="53" y1="23" x2="23" y2="53"/><line x1="50" y1="14" x2="14" y2="50"/><line x1="41" y1="11" x2="11" y2="41"/></g><g stroke="#A27E48" stroke-width="4.6" stroke-dasharray="1.6 3.2" stroke-linecap="butt"><line x1="11" y1="23" x2="41" y2="53"/><line x1="14" y1="14" x2="50" y2="50"/><line x1="23" y1="11" x2="53" y2="41"/><line x1="53" y1="23" x2="23" y2="53"/><line x1="50" y1="14" x2="14" y2="50"/><line x1="41" y1="11" x2="11" y2="41"/></g></g><path d="M14 50 q-6 8 -3 15" fill="none" stroke="#5E3F1C" stroke-width="4.4" stroke-linecap="round"/><path d="M14 50 q-6 8 -3 15" fill="none" stroke="#D8B77E" stroke-width="2.6" stroke-linecap="round"/></svg><svg class="tf-rope tf-rr" viewBox="0 0 64 64" style="right: 22px"><g fill="none" stroke-linecap="round"><g stroke="#5E3F1C" stroke-width="7"><line x1="11" y1="23" x2="41" y2="53"/><line x1="14" y1="14" x2="50" y2="50"/><line x1="23" y1="11" x2="53" y2="41"/><line x1="53" y1="23" x2="23" y2="53"/><line x1="50" y1="14" x2="14" y2="50"/><line x1="41" y1="11" x2="11" y2="41"/></g><g stroke="#D8B77E" stroke-width="4.6"><line x1="11" y1="23" x2="41" y2="53"/><line x1="14" y1="14" x2="50" y2="50"/><line x1="23" y1="11" x2="53" y2="41"/><line x1="53" y1="23" x2="23" y2="53"/><line x1="50" y1="14" x2="14" y2="50"/><line x1="41" y1="11" x2="11" y2="41"/></g><g stroke="#A27E48" stroke-width="4.6" stroke-dasharray="1.6 3.2" stroke-linecap="butt"><line x1="11" y1="23" x2="41" y2="53"/><line x1="14" y1="14" x2="50" y2="50"/><line x1="23" y1="11" x2="53" y2="41"/><line x1="53" y1="23" x2="23" y2="53"/><line x1="50" y1="14" x2="14" y2="50"/><line x1="41" y1="11" x2="11" y2="41"/></g></g><path d="M50 50 q6 8 3 15" fill="none" stroke="#5E3F1C" stroke-width="4.4" stroke-linecap="round"/><path d="M50 50 q6 8 3 15" fill="none" stroke="#D8B77E" stroke-width="2.6" stroke-linecap="round"/></svg></div>
+<div class="tf-p tf-wb" data-p="bottom" aria-hidden="true" style="left: -30px; right: -30px; bottom: 0; height: 48px; transform-origin: 54px 24px"><svg class="tf-rope" viewBox="0 0 64 64" style="left: 22px"><g fill="none" stroke-linecap="round"><g stroke="#5E3F1C" stroke-width="7"><line x1="11" y1="23" x2="41" y2="53"/><line x1="14" y1="14" x2="50" y2="50"/><line x1="23" y1="11" x2="53" y2="41"/><line x1="53" y1="23" x2="23" y2="53"/><line x1="50" y1="14" x2="14" y2="50"/><line x1="41" y1="11" x2="11" y2="41"/></g><g stroke="#D8B77E" stroke-width="4.6"><line x1="11" y1="23" x2="41" y2="53"/><line x1="14" y1="14" x2="50" y2="50"/><line x1="23" y1="11" x2="53" y2="41"/><line x1="53" y1="23" x2="23" y2="53"/><line x1="50" y1="14" x2="14" y2="50"/><line x1="41" y1="11" x2="11" y2="41"/></g><g stroke="#A27E48" stroke-width="4.6" stroke-dasharray="1.6 3.2" stroke-linecap="butt"><line x1="11" y1="23" x2="41" y2="53"/><line x1="14" y1="14" x2="50" y2="50"/><line x1="23" y1="11" x2="53" y2="41"/><line x1="53" y1="23" x2="23" y2="53"/><line x1="50" y1="14" x2="14" y2="50"/><line x1="41" y1="11" x2="11" y2="41"/></g></g><path d="M14 50 q-6 8 -3 15" fill="none" stroke="#5E3F1C" stroke-width="4.4" stroke-linecap="round"/><path d="M14 50 q-6 8 -3 15" fill="none" stroke="#D8B77E" stroke-width="2.6" stroke-linecap="round"/></svg><svg class="tf-rope tf-rr" viewBox="0 0 64 64" style="right: 22px"><g fill="none" stroke-linecap="round"><g stroke="#5E3F1C" stroke-width="7"><line x1="11" y1="23" x2="41" y2="53"/><line x1="14" y1="14" x2="50" y2="50"/><line x1="23" y1="11" x2="53" y2="41"/><line x1="53" y1="23" x2="23" y2="53"/><line x1="50" y1="14" x2="14" y2="50"/><line x1="41" y1="11" x2="11" y2="41"/></g><g stroke="#D8B77E" stroke-width="4.6"><line x1="11" y1="23" x2="41" y2="53"/><line x1="14" y1="14" x2="50" y2="50"/><line x1="23" y1="11" x2="53" y2="41"/><line x1="53" y1="23" x2="23" y2="53"/><line x1="50" y1="14" x2="14" y2="50"/><line x1="41" y1="11" x2="11" y2="41"/></g><g stroke="#A27E48" stroke-width="4.6" stroke-dasharray="1.6 3.2" stroke-linecap="butt"><line x1="11" y1="23" x2="41" y2="53"/><line x1="14" y1="14" x2="50" y2="50"/><line x1="23" y1="11" x2="53" y2="41"/><line x1="53" y1="23" x2="23" y2="53"/><line x1="50" y1="14" x2="14" y2="50"/><line x1="41" y1="11" x2="11" y2="41"/></g></g><path d="M50 50 q6 8 3 15" fill="none" stroke="#5E3F1C" stroke-width="4.4" stroke-linecap="round"/><path d="M50 50 q6 8 3 15" fill="none" stroke="#D8B77E" stroke-width="2.6" stroke-linecap="round"/></svg></div>
+<div class="tf-p tf-wl" data-p="left" aria-hidden="true" style="left: 0; top: -26px; bottom: -26px; width: 48px; transform-origin: 50% 100%"></div>
+<div class="tf-p" data-p="right" aria-hidden="true" style="right: 0; top: -26px; bottom: -26px; width: 48px; filter: drop-shadow(0 4px 4px rgba(40,20,5,.45))">
+<div class="tf-t" data-o="1" style="left: 0; width: 100%; top: calc(0 * 100% / 12); height: calc(100% / 12 + 0.6px); background-size: 100% 1200%; background-position: 0 0.00%; --bite: polygon(0% 0%,30% 0%,55% 0%,80% 26%,100% 0%,52% 30%,60% 55%,100% 80%,100% 100%,70% 88%,45% 88%,20% 88%,0% 100%,0% 70%,40% 45%,40% 20%)"></div>
+<div class="tf-t" data-o="5" style="left: 0; width: 100%; top: calc(1 * 100% / 12); height: calc(100% / 12 + 0.6px); background-size: 100% 1200%; background-position: 0 9.09%; --bite: polygon(0% 0%,30% 48%,55% 40%,80% 0%,100% 0%,74% 30%,52% 55%,60% 80%,100% 100%,70% 100%,45% 74%,20% 100%,0% 100%,12% 70%,0% 45%,0% 20%)"></div>
+<div class="tf-t" data-o="11" style="left: 0; width: 100%; top: calc(2 * 100% / 12); height: calc(100% / 12 + 0.6px); background-size: 100% 1200%; background-position: 0 18.18%; --bite: polygon(0% 0%,30% 0%,55% 40%,80% 12%,100% 0%,52% 30%,74% 55%,60% 80%,100% 100%,70% 60%,45% 88%,20% 88%,0% 100%,0% 70%,40% 45%,12% 20%)"></div>
+<div class="tf-t" data-o="4" style="left: 0; width: 100%; top: calc(3 * 100% / 12); height: calc(100% / 12 + 0.6px); background-size: 100% 1200%; background-position: 0 27.27%; --bite: polygon(0% 0%,30% 0%,55% 12%,80% 12%,100% 0%,52% 30%,100% 55%,100% 80%,100% 100%,70% 52%,45% 60%,20% 52%,0% 100%,40% 70%,12% 45%,26% 20%)"></div>
+<div class="tf-t" data-o="8" style="left: 0; width: 100%; top: calc(4 * 100% / 12); height: calc(100% / 12 + 0.6px); background-size: 100% 1200%; background-position: 0 36.36%; --bite: polygon(0% 0%,30% 12%,55% 48%,80% 40%,100% 0%,74% 30%,74% 55%,60% 80%,100% 100%,70% 52%,45% 60%,20% 74%,0% 100%,40% 70%,40% 45%,26% 20%)"></div>
+<div class="tf-t" data-o="3" style="left: 0; width: 100%; top: calc(5 * 100% / 12); height: calc(100% / 12 + 0.6px); background-size: 100% 1200%; background-position: 0 45.45%; --bite: polygon(0% 0%,30% 0%,55% 0%,80% 12%,100% 0%,60% 30%,100% 55%,60% 80%,100% 100%,70% 100%,45% 52%,20% 52%,0% 100%,48% 70%,12% 45%,48% 20%)"></div>
+<div class="tf-t" data-o="10" style="left: 0; width: 100%; top: calc(6 * 100% / 12); height: calc(100% / 12 + 0.6px); background-size: 100% 1200%; background-position: 0 54.55%; --bite: polygon(0% 0%,30% 48%,55% 26%,80% 48%,100% 0%,52% 30%,100% 55%,88% 80%,100% 100%,70% 88%,45% 74%,20% 74%,0% 100%,26% 70%,48% 45%,26% 20%)"></div>
+<div class="tf-t" data-o="7" style="left: 0; width: 100%; top: calc(7 * 100% / 12); height: calc(100% / 12 + 0.6px); background-size: 100% 1200%; background-position: 0 63.64%; --bite: polygon(0% 0%,30% 12%,55% 0%,80% 12%,100% 0%,100% 30%,88% 55%,60% 80%,100% 100%,70% 74%,45% 88%,20% 100%,0% 100%,48% 70%,12% 45%,40% 20%)"></div>
+<div class="tf-t" data-o="0" style="left: 0; width: 100%; top: calc(8 * 100% / 12); height: calc(100% / 12 + 0.6px); background-size: 100% 1200%; background-position: 0 72.73%; --bite: polygon(0% 0%,30% 12%,55% 48%,80% 0%,100% 0%,74% 30%,60% 55%,52% 80%,100% 100%,70% 60%,45% 88%,20% 88%,0% 100%,12% 70%,48% 45%,0% 20%)"></div>
+<div class="tf-t" data-o="6" style="left: 0; width: 100%; top: calc(9 * 100% / 12); height: calc(100% / 12 + 0.6px); background-size: 100% 1200%; background-position: 0 81.82%; --bite: polygon(0% 0%,30% 40%,55% 40%,80% 40%,100% 0%,100% 30%,74% 55%,100% 80%,100% 100%,70% 74%,45% 74%,20% 100%,0% 100%,40% 70%,12% 45%,12% 20%)"></div>
+<div class="tf-t" data-o="9" style="left: 0; width: 100%; top: calc(10 * 100% / 12); height: calc(100% / 12 + 0.6px); background-size: 100% 1200%; background-position: 0 90.91%; --bite: polygon(0% 0%,30% 40%,55% 0%,80% 26%,100% 0%,88% 30%,88% 55%,60% 80%,100% 100%,70% 100%,45% 74%,20% 88%,0% 100%,48% 70%,40% 45%,0% 20%)"></div>
+<div class="tf-t" data-o="2" style="left: 0; width: 100%; top: calc(11 * 100% / 12); height: calc(100% / 12 + 0.6px); background-size: 100% 1200%; background-position: 0 100.00%; --bite: polygon(0% 0%,30% 12%,55% 26%,80% 12%,100% 0%,74% 30%,52% 55%,60% 80%,100% 100%,70% 60%,45% 52%,20% 60%,0% 100%,26% 70%,12% 45%,48% 20%)"></div>
+<div class="tf-s tf-sd" data-k="0" style="left: 19px; width: 10px; background-position: -19px 0"></div>
+<div class="tf-s tf-su" data-k="1" style="left: 0px; width: 10px; background-position: -0px 0"></div>
+<div class="tf-s tf-sd" data-k="2" style="left: 29px; width: 9px; background-position: -29px 0"></div>
+<div class="tf-s tf-su" data-k="3" style="left: 10px; width: 9px; background-position: -10px 0"></div>
+<div class="tf-s tf-sd" data-k="4" style="left: 38px; width: 10px; background-position: -38px 0"></div>
+</div>
+<img src="/img/76d00a3380d85e4267bd2c1655d7a166.jpg" alt="Look-alike check: a termite swarmer has straight antennae, a thick waist and two pairs of equal-length wings. A flying ant has elbowed antennae, a pinched waist and front wings longer than the back wings." style="display: block; width: 100%; height: auto; position: relative; z-index: 1">
+<div class="tf-split" role="img" aria-label="Look-alike check: a termite swarmer has straight antennae, a thick waist and two pairs of equal-length wings. A flying ant has elbowed antennae, a pinched waist and front wings longer than the back wings."><div class="tf-c" style="--x: 0.238; --w: 0.345"><img src="/img/76d00a3380d85e4267bd2c1655d7a166.jpg" alt=""></div><div class="tf-c" style="--x: 0.585; --w: 0.415"><img src="/img/76d00a3380d85e4267bd2c1655d7a166.jpg" alt=""></div></div>
+<div class="tf-puff" aria-hidden="true"></div>
+<div class="tf-dust" aria-hidden="true"></div>
+<div aria-hidden="true">
+<div class="tf-fr"><i style="left: 9px; animation-delay: -0.00s"></i><i style="left: -1px; animation-delay: -0.17s"></i><i style="left: -5px; animation-delay: -0.34s"></i><i style="left: -9px; animation-delay: -0.51s"></i><i style="left: 3px; animation-delay: -0.68s"></i><i style="left: -5px; animation-delay: -0.85s"></i></div>
+<img class="tf-spr" data-w="0" src="/img/bd288fb2c69c3b5f58cf38c1cd96f4c5.png" alt="">
+<img class="tf-spr" data-w="1" src="/img/bd288fb2c69c3b5f58cf38c1cd96f4c5.png" alt="">
+<img class="tf-spr" data-w="2" src="/img/bd288fb2c69c3b5f58cf38c1cd96f4c5.png" alt="">
+<img class="tf-spr" data-w="3" src="/img/bd288fb2c69c3b5f58cf38c1cd96f4c5.png" alt="">
+<img class="tf-spr" data-w="4" src="/img/bd288fb2c69c3b5f58cf38c1cd96f4c5.png" alt="">
+<img class="tf-spr" data-w="5" src="/img/bd288fb2c69c3b5f58cf38c1cd96f4c5.png" alt="">
+<img class="tf-spr" data-w="6" src="/img/bd288fb2c69c3b5f58cf38c1cd96f4c5.png" alt="">
+<img class="tf-spr" data-w="king" src="/img/bd288fb2c69c3b5f58cf38c1cd96f4c5.png" alt="" style="filter: brightness(0.38) saturate(0.6)">
+<span class="tf-spr tf-wing" data-g="0"></span><span class="tf-spr tf-wing" data-g="1"></span><span class="tf-spr tf-wing" data-g="2"></span><span class="tf-spr tf-wing" data-g="3"></span>
+<img class="tf-spr" data-w="swarmer" src="/img/61eb40e20ef92f6cb443d70969f58475.png" alt="">
+</div>
+</div>
+<p class="tf-cap" style="font-family: 'Zilla Slab', Georgia, serif; font-size: 22px; line-height: 1.4; color: #5A1A20; text-align: center; opacity: 0; transition: opacity .3s">One board is all it takes. Termites hollowed out a single side, and the whole frame came down. Your house is held up the same way.</p>
+<button type="button" class="tf-again" style="align-self: center; opacity: 0; pointer-events: none; transition: opacity .3s; background: transparent; border: 2px solid #5A1A20; color: #5A1A20; font: 700 15px Inter, system-ui, sans-serif; padding: 10px 18px; border-radius: 8px; cursor: pointer">&#8635; Watch it again</button>
+</div>
 </section>
 
 <section id="seasons" style="background: #F1E4DC">
@@ -311,6 +380,98 @@ p{margin:0}
 class Component extends DCLogic {
   light(hex) { const n = parseInt(hex.replace('#',''), 16); return (0.299*((n>>16)&255) + 0.587*((n>>8)&255) + 0.114*(n&255)) > 150; }
   componentDidMount() {
+    { // wooden frame around the look-alike check (same as the termite page)
+    const DUR = 12000, cl = (v) => Math.min(1, Math.max(0, v)), lerp = (p, q, t) => p + (q - p) * t, ez = (t) => t * t * (3 - 2 * t);
+    this._tfDraw = (pr, walk, vh) => {
+      const tf = this._tf; if (!tf) return;
+      const Wd = tf.offsetWidth, Hd = tf.offsetHeight, ph = performance.now() / 1000;
+      if (!this._tfTiles) this._tfTiles = Array.prototype.slice.call(tf.querySelectorAll('.tf-t')).sort((p, q) => p.dataset.o - q.dataset.o);
+      const T = this._tfTiles, N = T.length, S = tf.querySelectorAll('.tf-s'), plank = (k) => tf.querySelector('[data-p="' + k + '"]');
+      const y0 = -26, y1 = Hd + 26, LH = y1 - y0, passes = S.length;
+      const tun = cl((pr - 0.04) / 0.58) * passes, crumble = cl((pr - 0.64) / 0.16), fall = cl((pr - 0.82) / 0.18);
+      // each pass strips the sound wood off one more column of the right-hand log, showing the eaten-out galleries underneath
+      Array.prototype.forEach.call(S, (el, k) => { el.style.setProperty('--p', (cl(tun - k) * (LH + 18)).toFixed(1) + 'px'); });
+      const eaten = crumble * (N + 1.5);
+      T.forEach((el, k) => { el.classList.toggle('b1', crumble > 0 && eaten > k - 1.5); el.classList.toggle('b2', crumble > 0 && eaten > k + 0.2); });
+      const puff = tf.querySelector('.tf-puff'); puff.style.opacity = Math.sin(Math.PI * cl((pr - 0.66) / 0.2)) * 0.9; puff.style.transform = 'scale(' + (0.5 + cl((pr - 0.66) / 0.2) * 0.9) + ')';
+      // the rest of the frame loses its support and falls
+      const sw = ez(cl(fall / 0.55)), drop = Math.pow(cl((fall - 0.35) / 0.65), 2), fade = 1 - cl((fall - 0.7) / 0.3);
+      const top = plank('top'), bot = plank('bottom'), left = plank('left');
+      top.style.transform = 'translateY(' + (drop * 520) + 'px) rotate(' + (sw * 62) + 'deg)'; top.style.opacity = fade;
+      bot.style.transform = 'translateY(' + (drop * 380) + 'px) rotate(' + (sw * 7) + 'deg)'; bot.style.opacity = fade;
+      left.style.transform = 'translateY(' + (drop * 420) + 'px) rotate(' + (-sw * 16) + 'deg)'; left.style.opacity = fade;
+      Array.prototype.forEach.call(tf.querySelectorAll('.tf-rr'), (r) => { r.style.opacity = 1 - cl(crumble * 1.4); r.style.transform = 'translateY(' + (crumble * 30) + 'px) rotate(' + (crumble * 40) + 'deg)'; });
+      // termites
+      const put = (el, x, yy, size, rot, op) => { el.style.width = size + 'px'; el.style.opacity = op; el.style.transform = 'translate3d(' + (x - size / 2).toFixed(1) + 'px,' + (yy - size / 2).toFixed(1) + 'px,0) rotate(' + rot.toFixed(1) + 'deg)'; };
+      const $ = (k) => tf.querySelector('[data-w="' + k + '"]');
+      const colX = (k) => { const el = S[Math.min(passes - 1, Math.max(0, k))]; return Wd - 48 + el.offsetLeft + el.offsetWidth / 2; };
+      const cur = Math.min(passes - 1, Math.floor(tun)), frac = cl(tun - cur), down = cur % 2 === 0, active = pr > 0.04 && tun < passes;
+      const fy = down ? lerp(y0, y1, frac) : lerp(y1, y0, frac), fx = colX(cur), SZ = 21, out = 1 - crumble;
+      for (let i = 0; i < 7; i++) {
+        const el = $(i);
+        if (pr <= 0.04) { // walking in: down the page and onto the top of the log
+          const t = cl(walk + pr / 0.04 * 0.0);
+          put(el, lerp(Wd - 150, Wd - 24, t) + Math.sin(t * 14) * 8, lerp(y0 - vh * 0.5, y0 + 6, t), SZ, 180 + Math.sin(t * 40) * 16, i === 0 && walk > 0 ? 1 : 0); continue;
+        }
+        if (i < 3) { // feeding at the head of the gallery
+          const jx = Math.sin(ph * 7 + i * 2.1) * 2.5, jy = (i - 1) * 9 * (down ? -1 : 1) + Math.sin(ph * 5 + i) * 2;
+          const sc = crumble > 0 ? Math.sin(ph * 9 + i * 2) * 14 : 0;
+          put(el, fx + jx + sc, cl((fy + jy - y0) / LH) * LH + y0 + sc, SZ, (down ? 180 : 0) + Math.sin(ph * 10 + i * 1.7) * 20, (i === 0 || tun > 0.08 * i) ? out : 0);
+        } else { // more workers arrive and run the finished galleries
+          const k = (i - 3) % Math.max(1, cur), sp = 0.55 + i * 0.07, a = ph * sp + i * 1.9, yy = y0 + LH * (0.5 + 0.44 * Math.sin(a));
+          const lim = k < cur ? 1 : 0, goingDown = Math.cos(a) > 0;
+          put(el, colX(k) + Math.sin(ph * 6 + i) * 2, yy, SZ - 2, (goingDown ? 180 : 0) + Math.sin(ph * 9 + i) * 14, cur >= 1 && i - 3 < cur + 1 && lim ? out * 0.95 : 0);
+        }
+      }
+      const frs = tf.querySelector('.tf-fr'); frs.style.opacity = active ? 1 : 0; frs.style.transform = 'translate3d(' + fx.toFixed(1) + 'px,' + fy.toFixed(1) + 'px,0)';
+      // a swarmer flies in, lands on the log, sheds its wings and goes into the wood
+      const sf = cl((pr - 0.1) / 0.16), shed = cl((pr - 0.29) / 0.07), gone = cl((pr - 0.4) / 0.08), L = { x: Wd - 24, y: 64 };
+      const sx = lerp(Wd + 220, L.x, ez(sf)) + Math.sin(sf * 12) * 34 * (1 - sf), sy = lerp(-340, L.y, sf) + Math.sin(sf * 30) * 9 * (1 - sf);
+      put($('swarmer'), sx, sy, 56, sf < 1 ? -120 + Math.sin(ph * 14) * 10 : 10, sf > 0 ? 1 - shed : 0);
+      put($('king'), L.x, L.y + gone * 12, 24, 10 + gone * 60, shed > 0 ? shed * (1 - gone) : 0);
+      Array.prototype.forEach.call(tf.querySelectorAll('.tf-wing'), (w, i) => { const dx = (i - 1.5) * 16, fl = cl((pr - 0.31) / 0.22); w.style.opacity = shed > 0 ? 1 - cl((pr - 0.56) / 0.12) : 0; w.style.transform = 'translate3d(' + (L.x + dx - 11 + fl * (i - 1.5) * 14) + 'px,' + (L.y + fl * (60 + i * 22)) + 'px,0) rotate(' + (i * 47 + fl * 140) + 'deg)'; });
+      const dust = tf.querySelector('.tf-dust'); dust.style.opacity = cl(crumble * 1.5) * (1 - cl((fall - 0.8) / 0.2) * 0.4); dust.style.transform = 'scaleY(' + (0.2 + 0.8 * crumble) + ')';
+      const cap = tf.parentElement.querySelector('.tf-cap'); if (cap) cap.style.opacity = cl((pr - 0.93) / 0.07); const again = tf.parentElement.querySelector('.tf-again'); if (again) { again.style.opacity = pr >= 1 ? 1 : 0; again.style.pointerEvents = pr >= 1 ? 'auto' : 'none'; }
+      // on a phone the picture grows to the full width of the screen once the frame is gone, so it can be read
+      if (pr > 0.96 && !tf.classList.contains('tf-open')) { tf.style.setProperty('--tfpad', Math.max(12, tf.parentElement.getBoundingClientRect().left + parseFloat(getComputedStyle(tf.parentElement).paddingLeft || 0)) + 'px'); tf.classList.add('tf-open'); this._tfFit(); }
+    };
+    this._tfFit = () => {
+      const tf = this._tf; if (!tf) return; const k = 0.62, small = window.innerWidth <= 760 && !tf.classList.contains('tf-open');
+      if (small) { tf.style.boxSizing = 'border-box'; tf.style.width = (100 / k) + '%'; tf.style.transformOrigin = '0 0'; tf.style.transform = 'scale(' + k + ')'; tf.style.marginBottom = (-(1 - k) * tf.offsetHeight) + 'px'; }
+      else if (tf.style.transform) { tf.style.boxSizing = ''; tf.style.width = ''; tf.style.transform = ''; tf.style.marginBottom = ''; }
+    };
+    this._tfTick = () => {
+      const pr = cl((performance.now() - this._tfT0) / DUR);
+      this._tfDraw(pr, 1, this._tfVh || 800);
+      if (pr < 1) this._tfRaf = requestAnimationFrame(this._tfTick); else { this._tfRaf = 0; this._tfDone = true; }
+    };
+    this._tfOn = (e) => {
+      const tf = this._tf; if (!tf) return;
+      let sc = document.scrollingElement || document.documentElement;
+      if (e && e.target && e.target.nodeType === 1) { if (e.target.contains(tf)) sc = e.target; else return; }
+      this._tfFit(); const vh = sc.clientHeight, fr = tf.getBoundingClientRect(); this._tfVh = vh;
+      if (this._tfT0) { if (this._tfDone) this._tfDraw(1, 1, vh); return; }
+      // start line: the whole frame is on screen (or, on a short screen, its top is near the top)
+      const start = Math.max(0.12 * vh, vh - fr.height - 40), walk = cl((1.05 * vh - fr.top) / (1.05 * vh - start));
+      const noScroll = sc.scrollHeight <= sc.clientHeight + 4; // whole page laid out flat (design canvas): there is no scroll to sync to
+      if (noScroll ? this._tfVis === true : (fr.top <= start && fr.bottom > 0.4 * vh && this._tfVis !== false)) { this._tfT0 = performance.now(); this._tfRaf = requestAnimationFrame(this._tfTick); return; }
+      this._tfDraw(0, noScroll ? 0 : (fr.top <= start ? 0 : walk), vh);
+    };
+    this._tfReplay = () => {
+      const tf = this._tf; if (!tf) return;
+      if (this._tfRaf) cancelAnimationFrame(this._tfRaf);
+      tf.classList.remove('tf-open'); this._tfFit(); this._tfDone = false; this._tfDraw(0, 0, this._tfVh || 800);
+      this._tfT0 = performance.now(); this._tfRaf = requestAnimationFrame(this._tfTick);
+    };
+    setTimeout(() => {
+      const tf = this._tf; if (!tf) return;
+      if (window.IntersectionObserver) { this._tfIo = new IntersectionObserver((es) => { this._tfVis = es[es.length - 1].intersectionRatio >= 0.55; this._tfOn(); }, { threshold: [0, 0.55, 1] }); this._tfIo.observe(tf); }
+      const again = tf.parentElement.querySelector('.tf-again'); if (again) again.addEventListener('click', this._tfReplay);
+    }, 0);
+    this._tfRs = () => this._tfOn();
+    document.addEventListener('scroll', this._tfOn, true); window.addEventListener('resize', this._tfRs);
+    [0, 300, 1200, 3000].forEach((ms) => setTimeout(this._tfRs, ms));
+    }
     this._t = setInterval(() => { const st = this.state || {}; if (!st.paused) this.setState({ slide: ((st.slide || 0) + 1) % 3 }); }, 6000);
     this._onScroll = (e) => {
       const bug = this._bug; if (!bug) return; const root = bug.parentElement;
@@ -381,7 +542,7 @@ class Component extends DCLogic {
     [0, 300, 1200, 3000].forEach((ms) => setTimeout(this._onResize, ms));
     document.addEventListener('scroll', this._onScroll, true);
   }
-  componentWillUnmount() { clearInterval(this._t); document.removeEventListener('scroll', this._onScroll, true); window.removeEventListener('resize', this._onResize); }
+  componentWillUnmount() { clearInterval(this._t); if (this._tfIo) this._tfIo.disconnect(); if (this._tfRaf) cancelAnimationFrame(this._tfRaf); document.removeEventListener('scroll', this._tfOn, true); window.removeEventListener('resize', this._tfRs); document.removeEventListener('scroll', this._onScroll, true); window.removeEventListener('resize', this._onResize); }
   renderVals() {
     const home = { tag: 'Damages your home', tagBg: '#F6DCCF', tagFg: '#7A2E12' };
     const health = { tag: 'Health risk', tagBg: '#DCE6F2', tagFg: '#1E3F66' };
@@ -449,6 +610,7 @@ class Component extends DCLogic {
         { href: '/general-pest-control', name: 'Spider crickets', img: '/img/108685bffe5196d919e21060b1e9fec8.jpg', alt: 'Spider cricket, also called a camel cricket', sign: 'Harmless to people, but they gather by the dozens in damp basements and crawl spaces, chew fabric and cardboard, and jump at you when startled.', ...nuis },
         { href: '/stink-bugs', name: 'Spotted lanternflies', img: '/img/c4d2c83b6ec45787bf171e91f232b2be.jpg', alt: 'Spotted lanternfly', sign: 'Heavy feeding weakens trees and vines, and their sticky honeydew coats decks and cars and grows black mold.', ...nuis }
       ],
+      setTf: this._setTf || (this._setTf = (el) => { this._tf = el; }),
       months: months, rows: rows, peak: peak, tip: TIPS[sel], monthName: FULL[sel],
       seasonName: SEASON[sel], seasonColor: SCOL[SEASON[sel]], quietText: quiet.length ? quiet.join(', ') : 'nothing, everything is active'
     };

@@ -244,7 +244,12 @@ class Component extends DCLogic {
       const dust = tf.querySelector('.tf-dust'); dust.style.opacity = cl(crumble * 1.5) * (1 - cl((fall - 0.8) / 0.2) * 0.4); dust.style.transform = 'scaleY(' + (0.2 + 0.8 * crumble) + ')';
       const cap = tf.parentElement.querySelector('.tf-cap'); if (cap) cap.style.opacity = cl((pr - 0.93) / 0.07); const again = tf.parentElement.querySelector('.tf-again'); if (again) { again.style.opacity = pr >= 1 ? 1 : 0; again.style.pointerEvents = pr >= 1 ? 'auto' : 'none'; }
       // on a phone the picture grows to the full width of the screen once the frame is gone, so it can be read
-      if (pr > 0.96 && !tf.classList.contains('tf-open')) { tf.style.setProperty('--tfpad', Math.max(12, tf.parentElement.getBoundingClientRect().left + parseFloat(getComputedStyle(tf.parentElement).paddingLeft || 0)) + 'px'); tf.classList.add('tf-open'); }
+      if (pr > 0.96 && !tf.classList.contains('tf-open')) { tf.style.setProperty('--tfpad', Math.max(12, tf.parentElement.getBoundingClientRect().left + parseFloat(getComputedStyle(tf.parentElement).paddingLeft || 0)) + 'px'); tf.classList.add('tf-open'); this._fit(); }
+    };
+    this._fit = () => {
+      const tf = this._tf; if (!tf) return; const k = 0.62, small = window.innerWidth <= 760 && !tf.classList.contains('tf-open');
+      if (small) { tf.style.boxSizing = 'border-box'; tf.style.width = (100 / k) + '%'; tf.style.transformOrigin = '0 0'; tf.style.transform = 'scale(' + k + ')'; tf.style.marginBottom = (-(1 - k) * tf.offsetHeight) + 'px'; }
+      else if (tf.style.transform) { tf.style.boxSizing = ''; tf.style.width = ''; tf.style.transform = ''; tf.style.marginBottom = ''; }
     };
     this._tick = () => {
       const pr = cl((performance.now() - this._t0) / DUR);
@@ -255,7 +260,7 @@ class Component extends DCLogic {
       const tf = this._tf; if (!tf) return;
       let sc = document.scrollingElement || document.documentElement;
       if (e && e.target && e.target.nodeType === 1) { if (e.target.contains(tf)) sc = e.target; else return; }
-      const vh = sc.clientHeight, fr = tf.getBoundingClientRect(); this._vh = vh;
+      this._fit(); const vh = sc.clientHeight, fr = tf.getBoundingClientRect(); this._vh = vh;
       if (this._t0) { if (this._done) this._draw(1, 1, vh); return; }
       // start line: the whole frame is on screen (or, on a short screen, its top is near the top)
       const start = Math.max(0.12 * vh, vh - fr.height - 40), walk = cl((1.05 * vh - fr.top) / (1.05 * vh - start));
@@ -266,7 +271,7 @@ class Component extends DCLogic {
     this._replay = () => {
       const tf = this._tf; if (!tf) return;
       if (this._raf) cancelAnimationFrame(this._raf);
-      tf.classList.remove('tf-open'); this._done = false; this._draw(0, 0, this._vh || 800);
+      tf.classList.remove('tf-open'); this._fit(); this._done = false; this._draw(0, 0, this._vh || 800);
       this._t0 = performance.now(); this._raf = requestAnimationFrame(this._tick);
     };
     setTimeout(() => {
