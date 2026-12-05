@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
+<style>html,body{max-width:100%;overflow-x:clip}@media(max-width:700px){span[style*="translateX(-50%)"]{font-size:8.5px !important;padding:3px 6px !important;letter-spacing:0 !important}}</style>
 <title>General pest control in Roanoke, VA | Perdue Exterminators</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -166,11 +167,10 @@ class Component extends DCLogic {
       const cs = {}; let ok = true;
       ['stink', 'cricket', 'roach'].forEach((k) => { const el = root.querySelector('#card-' + k); if (!el) { ok = false; return; } const r = el.getBoundingClientRect(); cs[k] = { x: r.left + r.width / 2, y: r.top + r.height / 2, s: Math.min(r.width, r.height) * 0.9, el: el }; });
       if (!ok) return;
-      if (W < 700) { fx.style.display = 'none'; ['stink', 'cricket', 'roach'].forEach((k) => { cs[k].el.style.opacity = 1; }); return; }
-      fx.style.display = '';
+      const ws = W < 700 ? 0.6 : 1; web.style.width = web.style.height = (300 * ws) + 'px';
       const gy = y + Math.min(cs.stink.y, cs.cricket.y, cs.roach.y), d = Math.max(-200, gy - 620);
       const seg = (p, q) => cl((y - (p + d)) / (q - p));
-      const wc = { x: W - 112, y: 112 }, wa = cl((y - 10) / 70);
+      const wc = { x: W - 112 * ws, y: 112 * ws }, wa = cl((y - 10) / 70);
       const put = (el, x, yy, size, rot, op) => { el.style.width = size + 'px'; el.style.height = size + 'px'; el.style.opacity = op; el.style.transform = 'translate3d(' + (x - size / 2).toFixed(1) + 'px,' + (yy - size / 2).toFixed(1) + 'px,0) rotate(' + rot.toFixed(1) + 'deg)'; };
       const head = (x1, y1, x2, y2) => Math.atan2(y2 - y1, x2 - x1) * 180 / Math.PI + 90;
       web.style.opacity = 0.6 * wa;
