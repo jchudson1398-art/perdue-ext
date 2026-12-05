@@ -344,10 +344,13 @@ class Component extends DCLogic {
         rows.forEach((r, i) => {
           const s0 = r.y - vh * 0.6;
           if (W < 820) {
-            // phone: pop up over a different card on every row, left then right, and scurry across between rows
-            const card = r.cards[i % r.cards.length], other = r.cards[(i + 1) % r.cards.length], cx = card.x + card.w * 0.5 - B / 2, ox2 = other.x + other.w * 0.5 - B / 2, down = r.y + 6, up = r.y - BH * 0.64;
-            add(s0, cx, down, true, r.y); add(s0 + 90, cx, up, true, r.y); add(s0 + 90 + r.h * 0.22, cx, up, true, r.y); add(s0 + 170 + r.h * 0.22, cx, down, true, r.y);
-            add(s0 + 200 + r.h * 0.3, ox2, down, true, r.y); add(s0 + 280 + r.h * 0.3, ox2, up + BH * 0.2, true, r.y); add(s0 + 300 + r.h * 0.5, ox2, up + BH * 0.2, true, r.y); add(s0 + 370 + r.h * 0.5, ox2, down, true, r.y);
+            // phone: crawl hidden behind the cards, and pop up over a card top on just two of the rows
+            const card = r.cards[i % r.cards.length], other = r.cards[(i + 1) % r.cards.length], cx = card.x + card.w * 0.5 - B / 2, ox2 = other.x + other.w * 0.5 - B / 2;
+            if (i === 1 || i === rows.length - 2) {
+              const down = r.y + 6, up = r.y - BH * 0.64;
+              add(s0, cx, down, true, r.y); add(s0 + 110, cx, up, true, r.y); add(s0 + 110 + r.h * 0.4, cx, up, true, r.y); add(s0 + 220 + r.h * 0.4, cx, down, true, r.y);
+              add(s0 + 260 + r.h * 0.5, ox2, r.y + r.h * 0.6);
+            } else { add(s0 + 40, cx, r.y + r.h * 0.25); add(s0 + 40 + r.h * 0.6, ox2, r.y + r.h * 0.65); }
           } else if (i === 0 || i === 2) {
             const card = i === 0 ? r.cards[r.cards.length - 1] : (r.cards[1] || r.cards[0]), cx = card.x + card.w * 0.5 - B / 2, down = r.y + 6, up = r.y - BH * 0.64;
             add(s0, cx, down, true, r.y); add(s0 + 110, cx, up, true, r.y); add(s0 + 110 + r.h * 0.55, cx, up, true, r.y); add(s0 + 220 + r.h * 0.55, cx, down, true, r.y);
