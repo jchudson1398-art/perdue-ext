@@ -14,6 +14,8 @@ a{color:#5A1A20}a:hover{color:#B3262F}
 h1,h2,h3{font-family:'Zilla Slab',Georgia,serif;margin:0}
 p{margin:0}
 summary{cursor:pointer;font-weight:700;font-size:17px;color:#5A1A20;padding:16px 0}
+.pl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+@media (max-width:760px){.pl{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -25,7 +27,8 @@ summary{cursor:pointer;font-weight:700;font-size:17px;color:#5A1A20;padding:16px
 <a href="/services" style="text-decoration: none">Treatment plans</a>
 <a href="/" style="text-decoration: none">Pest ID Guide</a>
 <a href="/" style="text-decoration: none">Pest Calendar</a>
-<a href="/" style="text-decoration: none">Our Story</a>
+<a href="/our-story" style="text-decoration: none">Our Story</a>
+<a href="/service-area" style="text-decoration: none">Service Area</a>
 </nav>
 <a href="tel:5409898188" style="background: #FFD200; color: #5A1A20; border: 2px solid #5A1A20; text-decoration: none; font-weight: 700; padding: 14px 22px; border-radius: 8px; font-size: 16px">Call (540) 989-8188</a>
 </div>
@@ -47,8 +50,8 @@ summary{cursor:pointer;font-weight:700;font-size:17px;color:#5A1A20;padding:16px
 </div>
 <div style="flex: 1 1 170px; display: flex; flex-direction: column; gap: 2px">
 <span style="font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5E5A4F">Starting at</span>
-<span style="font-family: 'Zilla Slab', Georgia, serif; font-size: 34px; font-weight: 700; color: #5A1A20">$[PRICE]</span>
-<span style="font-size: 14px; color: #5E5A4F">per visit</span>
+<span style="font-family: 'Zilla Slab', Georgia, serif; font-size: 34px; font-weight: 700; color: #5A1A20">$70</span>
+<span style="font-size: 14px; color: #5E5A4F">per visit on a monthly plan. One-time visit $175</span>
 </div>
 <a href="/general-pest-control" style="background: #FFD200; color: #5A1A20; border: 2px solid #5A1A20; text-decoration: none; font-weight: 700; padding: 14px 22px; border-radius: 8px; font-size: 16px">See details</a>
 </div>
@@ -59,9 +62,9 @@ summary{cursor:pointer;font-weight:700;font-size:17px;color:#5A1A20;padding:16px
 <p style="font-size: 16px; line-height: 1.5; color: #4A473F">Mice, rats and bats: inspection, removal and sealing the entry points.</p>
 </div>
 <div style="flex: 1 1 170px; display: flex; flex-direction: column; gap: 2px">
-<span style="font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5E5A4F">Starting at</span>
-<span style="font-family: 'Zilla Slab', Georgia, serif; font-size: 34px; font-weight: 700; color: #5A1A20">$[PRICE]</span>
-<span style="font-size: 14px; color: #5E5A4F"></span>
+<span style="font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5E5A4F">Pricing</span>
+<span style="font-family: 'Zilla Slab', Georgia, serif; font-size: 34px; font-weight: 700; color: #5A1A20">Free quote</span>
+<span style="font-size: 14px; color: #5E5A4F">after an inspection</span>
 </div>
 <a href="/mice-and-rats" style="background: #FFD200; color: #5A1A20; border: 2px solid #5A1A20; text-decoration: none; font-weight: 700; padding: 14px 22px; border-radius: 8px; font-size: 16px">See details</a>
 </div>
@@ -73,8 +76,8 @@ summary{cursor:pointer;font-weight:700;font-size:17px;color:#5A1A20;padding:16px
 </div>
 <div style="flex: 1 1 170px; display: flex; flex-direction: column; gap: 2px">
 <span style="font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5E5A4F">Starting at</span>
-<span style="font-family: 'Zilla Slab', Georgia, serif; font-size: 34px; font-weight: 700; color: #5A1A20">$[PRICE]</span>
-<span style="font-size: 14px; color: #5E5A4F"></span>
+<span style="font-family: 'Zilla Slab', Georgia, serif; font-size: 34px; font-weight: 700; color: #5A1A20">$350</span>
+<span style="font-size: 14px; color: #5E5A4F">after a free inspection</span>
 </div>
 <a href="/termites" style="background: #FFD200; color: #5A1A20; border: 2px solid #5A1A20; text-decoration: none; font-weight: 700; padding: 14px 22px; border-radius: 8px; font-size: 16px">See details</a>
 </div>
@@ -86,8 +89,8 @@ summary{cursor:pointer;font-weight:700;font-size:17px;color:#5A1A20;padding:16px
 </div>
 <div style="flex: 1 1 170px; display: flex; flex-direction: column; gap: 2px">
 <span style="font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5E5A4F">Starting at</span>
-<span style="font-family: 'Zilla Slab', Georgia, serif; font-size: 34px; font-weight: 700; color: #5A1A20">$[PRICE]</span>
-<span style="font-size: 14px; color: #5E5A4F">per room</span>
+<span style="font-family: 'Zilla Slab', Georgia, serif; font-size: 34px; font-weight: 700; color: #5A1A20">$450</span>
+<span style="font-size: 14px; color: #5E5A4F">after an inspection</span>
 </div>
 <a href="/bed-bugs" style="background: #FFD200; color: #5A1A20; border: 2px solid #5A1A20; text-decoration: none; font-weight: 700; padding: 14px 22px; border-radius: 8px; font-size: 16px">See details</a>
 </div>
@@ -99,8 +102,8 @@ summary{cursor:pointer;font-weight:700;font-size:17px;color:#5A1A20;padding:16px
 </div>
 <div style="flex: 1 1 170px; display: flex; flex-direction: column; gap: 2px">
 <span style="font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5E5A4F">Starting at</span>
-<span style="font-family: 'Zilla Slab', Georgia, serif; font-size: 34px; font-weight: 700; color: #5A1A20">$[PRICE]</span>
-<span style="font-size: 14px; color: #5E5A4F">per treatment</span>
+<span style="font-family: 'Zilla Slab', Georgia, serif; font-size: 34px; font-weight: 700; color: #5A1A20">$75</span>
+<span style="font-size: 14px; color: #5E5A4F">per month, April to October</span>
 </div>
 <a href="/mosquitoes-and-ticks" style="background: #FFD200; color: #5A1A20; border: 2px solid #5A1A20; text-decoration: none; font-weight: 700; padding: 14px 22px; border-radius: 8px; font-size: 16px">See details</a>
 </div>
@@ -111,21 +114,29 @@ summary{cursor:pointer;font-weight:700;font-size:17px;color:#5A1A20;padding:16px
 <p style="font-size: 16px; line-height: 1.5; color: #4A473F">Treatment for the insects that drill and nest in decks, eaves and framing.</p>
 </div>
 <div style="flex: 1 1 170px; display: flex; flex-direction: column; gap: 2px">
-<span style="font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5E5A4F">Starting at</span>
-<span style="font-family: 'Zilla Slab', Georgia, serif; font-size: 34px; font-weight: 700; color: #5A1A20">$[PRICE]</span>
-<span style="font-size: 14px; color: #5E5A4F"></span>
+<span style="font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5E5A4F">Ant treatment</span>
+<span style="font-family: 'Zilla Slab', Georgia, serif; font-size: 34px; font-weight: 700; color: #5A1A20">$200</span>
+<span style="font-size: 14px; color: #5E5A4F">follow-ups $60</span>
 </div>
 <a href="/carpenter-bees-and-ants" style="background: #FFD200; color: #5A1A20; border: 2px solid #5A1A20; text-decoration: none; font-weight: 700; padding: 14px 22px; border-radius: 8px; font-size: 16px">See details</a>
 </div>
 <p style="font-size: 14px; line-height: 1.5; color: #5E5A4F">Starting prices depend on the size of the home and how far the problem has spread. Call for an exact quote.</p>
+</section>
+<section id="prices" style="max-width: 1200px; margin: 0 auto; padding: 32px 24px 24px; display: flex; flex-direction: column; gap: 22px">
+<span style="color: #9C2530; font-weight: 700; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase">Full price list</span>
+<h2 style="font-size: 38px; color: #5A1A20">How much does pest control cost?</h2>
+<p style="font-size: 17px; line-height: 1.65; color: #4A473F; max-width: 780px">These are our standard prices. The size of the home and how far the problem has spread can change the figure, and we confirm it with you before any work begins.</p>
+<div class="pl"><div style="background: #FFFDF8; border: 1px solid #E4DACB; border-radius: 14px; padding: 22px 24px; display: flex; flex-direction: column"><h3 style="font-size: 22px; color: #5A1A20; padding-bottom: 6px">General pest control</h3><div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 11px 0; border-bottom: 1px dashed #E4DACB"><span style="font-size: 16px; color: #22261F">One-time visit</span><strong style="font-size: 16px; color: #5A1A20; text-align: right; flex: 0 0 auto; max-width: 55%">$175</strong></div><div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 11px 0; border-bottom: 1px dashed #E4DACB"><span style="font-size: 16px; color: #22261F">Monthly plan</span><strong style="font-size: 16px; color: #5A1A20; text-align: right; flex: 0 0 auto; max-width: 55%">$70 per visit</strong></div><div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 11px 0; border-bottom: 1px dashed #E4DACB"><span style="font-size: 16px; color: #22261F">Quarterly plan</span><strong style="font-size: 16px; color: #5A1A20; text-align: right; flex: 0 0 auto; max-width: 55%">$125 per visit</strong></div><div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 11px 0; border-bottom: 1px dashed #E4DACB"><span style="font-size: 16px; color: #22261F">Semi-annual power spray</span><strong style="font-size: 16px; color: #5A1A20; text-align: right; flex: 0 0 auto; max-width: 55%">$250</strong></div><div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 11px 0; border-bottom: 1px dashed #E4DACB"><span style="font-size: 16px; color: #22261F">Ant control</span><strong style="font-size: 16px; color: #5A1A20; text-align: right; flex: 0 0 auto; max-width: 55%">$200–$225, follow-ups $60</strong></div><div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 11px 0; border-bottom: 1px dashed #E4DACB"><span style="font-size: 16px; color: #22261F">Silverfish</span><strong style="font-size: 16px; color: #5A1A20; text-align: right; flex: 0 0 auto; max-width: 55%">$150</strong></div></div><div style="background: #FFFDF8; border: 1px solid #E4DACB; border-radius: 14px; padding: 22px 24px; display: flex; flex-direction: column"><h3 style="font-size: 22px; color: #5A1A20; padding-bottom: 6px">Stinging insects, fleas and bed bugs</h3><div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 11px 0; border-bottom: 1px dashed #E4DACB"><span style="font-size: 16px; color: #22261F">Yellow jackets in the ground</span><strong style="font-size: 16px; color: #5A1A20; text-align: right; flex: 0 0 auto; max-width: 55%">$125</strong></div><div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 11px 0; border-bottom: 1px dashed #E4DACB"><span style="font-size: 16px; color: #22261F">Yellow jackets in the house</span><strong style="font-size: 16px; color: #5A1A20; text-align: right; flex: 0 0 auto; max-width: 55%">$175–$200</strong></div><div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 11px 0; border-bottom: 1px dashed #E4DACB"><span style="font-size: 16px; color: #22261F">Fleas</span><strong style="font-size: 16px; color: #5A1A20; text-align: right; flex: 0 0 auto; max-width: 55%">from $225, follow-ups $60</strong></div><div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 11px 0; border-bottom: 1px dashed #E4DACB"><span style="font-size: 16px; color: #22261F">Bed bugs (inspection first)</span><strong style="font-size: 16px; color: #5A1A20; text-align: right; flex: 0 0 auto; max-width: 55%">from $450</strong></div></div><div style="background: #FFFDF8; border: 1px solid #E4DACB; border-radius: 14px; padding: 22px 24px; display: flex; flex-direction: column"><h3 style="font-size: 22px; color: #5A1A20; padding-bottom: 6px">Termites</h3><div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 11px 0; border-bottom: 1px dashed #E4DACB"><span style="font-size: 16px; color: #22261F">Termite treatment</span><strong style="font-size: 16px; color: #5A1A20; text-align: right; flex: 0 0 auto; max-width: 55%">from $350, most homes $850–$950</strong></div><div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 11px 0; border-bottom: 1px dashed #E4DACB"><span style="font-size: 16px; color: #22261F">Annual termite warranty</span><strong style="font-size: 16px; color: #5A1A20; text-align: right; flex: 0 0 auto; max-width: 55%">from $125 a year</strong></div><div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 11px 0; border-bottom: 1px dashed #E4DACB"><span style="font-size: 16px; color: #22261F">Termite inspection letter, local</span><strong style="font-size: 16px; color: #5A1A20; text-align: right; flex: 0 0 auto; max-width: 55%">$75</strong></div><div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 11px 0; border-bottom: 1px dashed #E4DACB"><span style="font-size: 16px; color: #22261F">Termite inspection letter, outside our local area</span><strong style="font-size: 16px; color: #5A1A20; text-align: right; flex: 0 0 auto; max-width: 55%">$95</strong></div></div><div style="background: #FFFDF8; border: 1px solid #E4DACB; border-radius: 14px; padding: 22px 24px; display: flex; flex-direction: column"><h3 style="font-size: 22px; color: #5A1A20; padding-bottom: 6px">Bats, mosquitoes and sealing up</h3><div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 11px 0; border-bottom: 1px dashed #E4DACB"><span style="font-size: 16px; color: #22261F">Bat control (inspection first)</span><strong style="font-size: 16px; color: #5A1A20; text-align: right; flex: 0 0 auto; max-width: 55%">from $300–$400</strong></div><div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 11px 0; border-bottom: 1px dashed #E4DACB"><span style="font-size: 16px; color: #22261F">Exclusion work</span><strong style="font-size: 16px; color: #5A1A20; text-align: right; flex: 0 0 auto; max-width: 55%">$300–$500 and up</strong></div><div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 11px 0; border-bottom: 1px dashed #E4DACB"><span style="font-size: 16px; color: #22261F">Mosquito and tick yard treatment</span><strong style="font-size: 16px; color: #5A1A20; text-align: right; flex: 0 0 auto; max-width: 55%">$75–$125 a month, April to October</strong></div></div></div>
+<div style="background: #5A1A20; color: #F7F2E8; border-radius: 14px; padding: 20px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px"><strong style="font-family: 'Zilla Slab', Georgia, serif; font-size: 30px; color: #FFD200">Save 7%</strong><span style="font-size: 16px; line-height: 1.5; flex: 1 1 320px">Pay for a year of monthly, quarterly or semi-annual service in advance and take 7% off.</span></div>
+<p style="font-size: 15px; line-height: 1.6; color: #5E5A4F">Rodents, cockroaches, stink bugs, carpenter bees and commercial accounts are quoted after a look at the problem. Most visits are scheduled within 2 to 3 days, up to a week at our busiest.</p>
 </section>
 <section style="max-width: 1200px; margin: 0 auto; padding: 32px 24px 72px; display: flex; flex-direction: column; gap: 22px">
 <span style="color: #9C2530; font-weight: 700; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase">How pricing works</span>
 <h2 style="font-size: 38px; color: #5A1A20">No surprises on the bill.</h2>
 <div style="display: flex; flex-wrap: wrap; gap: 18px"><div style="flex: 1 1 260px; background: #FFFDF8; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 8px; border-top: 4px solid #FFD200">
 <span style="font-family: 'Zilla Slab', Georgia, serif; font-size: 30px; font-weight: 700; color: #9C2530">1</span>
-<h3 style="font-size: 22px; color: #5A1A20">Free estimate</h3>
-<p style="font-size: 15px; line-height: 1.55; color: #4A473F">We look at the problem and your home, then give you a price before any work starts.</p>
+<h3 style="font-size: 22px; color: #5A1A20">A price up front</h3>
+<p style="font-size: 15px; line-height: 1.55; color: #4A473F">We look at the problem and your home, then give you a price before any work starts. Termite inspections are free.</p>
 </div><div style="flex: 1 1 260px; background: #FFFDF8; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 8px; border-top: 4px solid #FFD200">
 <span style="font-family: 'Zilla Slab', Georgia, serif; font-size: 30px; font-weight: 700; color: #9C2530">2</span>
 <h3 style="font-size: 22px; color: #5A1A20">One clear price</h3>
@@ -139,7 +150,7 @@ summary{cursor:pointer;font-weight:700;font-size:17px;color:#5A1A20;padding:16px
 <footer style="background: #3E1015; color: #D9D2C1; font-size: 15px">
 <div style="max-width: 1200px; margin: 0 auto; padding: 40px 24px; display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between">
 <div style="display: flex; flex-direction: column; gap: 6px"><strong style="color: #FFFFFF; font-size: 18px">Perdue Exterminators</strong><span>4323 Old Cave Spring Road, Roanoke, VA 24018</span><a href="tel:5409898188" style="color: #FFD200">(540) 989-8188</a></div>
-<div style="display: flex; flex-direction: column; gap: 6px"><strong style="color: #FFFFFF">Service area</strong><span>Roanoke · Salem · Vinton · Cave Spring · [MORE TOWNS]</span></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><strong style="color: #FFFFFF">Service area</strong><span>Roanoke · Salem · Vinton · Cave Spring · Bedford · Smith Mountain Lake</span><span>Fincastle · Christiansburg · Blacksburg · Floyd</span><a href="/service-area" style="color: #FFD200">See the coverage map</a></div>
 </div>
 </footer>
 </div>
