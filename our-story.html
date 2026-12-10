@@ -40,11 +40,12 @@ summary{cursor:pointer;font-weight:700;font-size:17px;color:#5A1A20;padding:16px
 .tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;position:relative}
 .tl>div{padding:26px 18px 0;border-top:3px solid #FFD200;position:relative;display:flex;flex-direction:column;gap:6px}
 .tl>div:before{content:"";position:absolute;top:-10px;left:18px;width:16px;height:16px;border-radius:50%;background:#FFD200;border:3px solid #5A1A20}
-.tmw{max-width:1200px;margin:0 auto;padding:64px 24px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:48px;align-items:center}
-.tms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.tmw{max-width:1200px;margin:0 auto;padding:64px 24px;display:flex;flex-direction:column;gap:24px}
+.tmw>div:first-child{max-width:760px}
+.tms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
 .tm{display:flex;flex-direction:column;gap:6px}
 .tm .slot{margin-bottom:6px}
-@media (max-width:860px){.tmw{grid-template-columns:minmax(0,1fr);gap:30px;padding:48px 24px}}
+@media (max-width:760px){.tmw{padding:48px 24px}.tms{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.tmw>.slot{aspect-ratio:4 / 3!important}}
 .alb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .alb .slot{max-width:none}
 @media (max-width:760px){.tl{grid-template-columns:1fr}.tl>div{border-top:0;border-left:3px solid #FFD200;padding:0 0 22px 24px}.tl>div:before{top:2px;left:-10px}.alb{grid-template-columns:1fr}}
@@ -88,8 +89,8 @@ summary{cursor:pointer;font-weight:700;font-size:17px;color:#5A1A20;padding:16px
 <span style="color: #9C2530; font-weight: 700; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase">The people behind the name</span>
 <h2 style="font-size: 38px; line-height: 1.15; color: #5A1A20">Meet the Perdue Exterminators family</h2>
 <p style="font-size: 17px; line-height: 1.65; color: #4A473F">Owner Jeff Hudson runs the company with his daughter, Raychel Hudson, and a small crew you will get to know by name.</p>
-<div class="slot" style="aspect-ratio: 4 / 3; max-width: none; margin-top: 6px">Main photo: the whole team together</div>
 </div>
+<div class="slot" style="aspect-ratio: 21 / 9; max-width: none">Main photo: the whole team together</div>
 <div class="tms"><div class="tm"><div class="slot" style="aspect-ratio: 1 / 1; max-width: none">Photo: Jeff Hudson</div><strong style="font-family: 'Zilla Slab', Georgia, serif; font-size: 22px; color: #5A1A20">Jeff Hudson</strong><span style="font-size: 14.5px; color: #5E5A4F">Owner</span></div><div class="tm"><div class="slot" style="aspect-ratio: 1 / 1; max-width: none">Photo: Raychel Hudson</div><strong style="font-family: 'Zilla Slab', Georgia, serif; font-size: 22px; color: #5A1A20">Raychel Hudson</strong><span style="font-size: 14.5px; color: #5E5A4F">[ROLE]</span></div><div class="tm"><div class="slot" style="aspect-ratio: 1 / 1; max-width: none">Photo: team member</div><strong style="font-family: 'Zilla Slab', Georgia, serif; font-size: 22px; color: #5A1A20">[NAME]</strong><span style="font-size: 14.5px; color: #5E5A4F">[ROLE]</span></div><div class="tm"><div class="slot" style="aspect-ratio: 1 / 1; max-width: none">Photo: team member</div><strong style="font-family: 'Zilla Slab', Georgia, serif; font-size: 22px; color: #5A1A20">[NAME]</strong><span style="font-size: 14.5px; color: #5E5A4F">[ROLE]</span></div></div>
 </div></section>
 <section style="background: #FFFDF8; border-top: 1px solid #E4DACB"><div style="max-width: 1200px; margin: 0 auto; padding: 64px 24px; display: flex; flex-direction: column; gap: 22px">
