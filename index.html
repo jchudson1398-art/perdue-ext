@@ -84,8 +84,8 @@ p{margin:0}
 <section class="hero-bg" style="color: #F7F2E8; position: relative; overflow: hidden; border-top: 4px solid #FFD200">
 <div style="position: relative; max-width: 1200px; margin: 0 auto; padding: 44px 24px 52px; min-height: 560px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
 <div style="flex: 1 1 500px; min-width: 0; display: flex; flex-direction: column; gap: 26px">
-<div style="min-height: 450px; display: flex; flex-direction: column; justify-content: center">
-<sc-if value="{{ s0 }}" hint-placeholder-val="{{ true }}"><div style="display: flex; flex-direction: column; gap: 22px">
+<div style="min-height: 450px; display: grid; grid-template-columns: minmax(0, 1fr); align-items: center">
+<div aria-hidden="{{ h0 }}" style="grid-area: 1 / 1; visibility: {{ v0 }}; opacity: {{ o0 }}; transition: opacity .45s ease; display: flex; flex-direction: column; gap: 22px">
 <span style="display: inline-block; align-self: flex-start; border: 1px solid #C9A86A; color: #E9D3A3; padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase">Hometown pest control · Est. 1969</span>
 <h1 style="font-size: 48px; line-height: 1.05; font-weight: 700">Roanoke's hometown exterminators. Family run for over 55 years.</h1>
 <p style="font-size: 19px; line-height: 1.55; color: #EADFD0">Large enough to serve you, small enough to know you. Termites, ants, bed bugs, rodents and more, handled by local technicians who live here too.</p>
@@ -96,8 +96,8 @@ p{margin:0}
 <div style="display: flex; flex-wrap: wrap; gap: 10px 24px; font-size: 15px; color: #FFD200; font-weight: 600">
 <span>★ 4.8 on Angi</span><span>No annual contracts</span><span>Free estimates</span><span>Termite warranties</span>
 </div>
-</div></sc-if>
-<sc-if value="{{ s1 }}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: 22px">
+</div>
+<div aria-hidden="{{ h1 }}" style="grid-area: 1 / 1; visibility: {{ v1 }}; opacity: {{ o1 }}; transition: opacity .45s ease; display: flex; flex-direction: column; gap: 22px">
 <span style="display: inline-block; align-self: flex-start; border: 1px solid #C9A86A; color: #E9D3A3; padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase">Rated by your neighbors</span>
 <h2 style="font-size: 48px; line-height: 1.05; font-weight: 700">Trusted across the Roanoke Valley.</h2>
 <div style="display: flex; flex-wrap: wrap; gap: 18px">
@@ -114,8 +114,8 @@ p{margin:0}
 </div>
 </div>
 <a href="#reviews" style="align-self: flex-start; background: {{accent}}; color: {{accentText}}; border: 2px solid #5A1A20; text-decoration: none; font-weight: 700; padding: 16px 26px; border-radius: 8px">Read our reviews</a>
-</div></sc-if>
-<sc-if value="{{ s2 }}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: 22px">
+</div>
+<div aria-hidden="{{ h2 }}" style="grid-area: 1 / 1; visibility: {{ v2 }}; opacity: {{ o2 }}; transition: opacity .45s ease; display: flex; flex-direction: column; gap: 22px">
 <span style="display: inline-block; align-self: flex-start; border: 1px solid #C9A86A; color: #E9D3A3; padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase">Family owned and operated</span>
 <h2 style="font-size: 48px; line-height: 1.05; font-weight: 700">Meet the Perdue Exterminators family.</h2>
 <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: center">
@@ -123,7 +123,7 @@ p{margin:0}
 <p style="font-size: 19px; line-height: 1.55; color: #EADFD0; flex: 1 1 200px">The people who answer the phone are the people who show up at your door. Owner Jeff Hudson and his daughter Raychel lead the team.</p>
 </div>
 <a href="#story" style="align-self: flex-start; background: {{accent}}; color: {{accentText}}; border: 2px solid #5A1A20; text-decoration: none; font-weight: 700; padding: 16px 26px; border-radius: 8px">Read our story</a>
-</div></sc-if>
+</div>
 </div>
 <div style="display: flex; align-items: center; gap: 10px">
 <button type="button" onClick="{{ prev }}" aria-label="Previous slide" style="width: 44px; height: 44px; border-radius: 50%; border: 2px solid #F7F2E8; background: transparent; color: #F7F2E8; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
@@ -360,7 +360,7 @@ p{margin:0}
 </div>
 </button>
 <sc-if value="{{ modal }}" hint-placeholder-val="{{ false }}">
-<div style="position: fixed; left: 0; top: 0; width: 100%; height: 100vh; z-index: 100; background: rgba(30,8,11,0.66); display: flex; align-items: flex-start; justify-content: center; padding: 20px; box-sizing: border-box; overflow-y: auto">
+<div style="position: fixed; left: 0; top: 0; width: 100%; height: 100vh; z-index: 100; background: rgba(30,8,11,0.66); display: flex; align-items: flex-start; justify-content: center; padding: 20px; box-sizing: border-box; overflow-y: auto; overscroll-behavior: contain">
 <div role="dialog" aria-modal="true" aria-label="Schedule your service" style="position: relative; width: 100%; max-width: 620px; margin: auto; background: #FFFDF8; border-radius: 20px; border-top: 8px solid #FFD200; padding: 24px 36px 28px; box-sizing: border-box; text-align: center; display: flex; flex-direction: column; gap: 16px; box-shadow: 0 30px 80px rgba(0,0,0,0.5); animation: modalin .35s cubic-bezier(.3,1.5,.5,1) both">
 <img src="/img/91d085d8510656528afe845760d6363e.png" alt="" style="display: block; align-self: center; width: 170px; height: 165px; object-fit: contain; filter: drop-shadow(0 10px 10px rgba(30,8,11,.4))">
 <button type="button" onClick="{{ closeModal }}" aria-label="Close" style="position: absolute; right: 14px; top: 14px; width: 44px; height: 44px; border-radius: 50%; border: 2px solid #5A1A20; background: #FFFDF8; color: #5A1A20; font-size: 20px; font-weight: 700; cursor: pointer">✕</button>
@@ -596,11 +596,13 @@ class Component extends DCLogic {
     const goTo = (i) => () => this.setState({ slide: (i + 3) % 3, paused: true });
     const NAMES = ['Welcome', 'Reviews', 'Meet the family'];
     const dots = NAMES.map((n, i) => ({ go: goTo(i), label: 'Show slide ' + (i + 1) + ': ' + n, w: i === sl ? '34px' : '12px', bg: i === sl ? '#FFD200' : 'rgba(247,242,232,0.5)' }));
+    const mo = !!(this.state && this.state.modal);
+    if (typeof document !== 'undefined' && this._lk !== mo) { this._lk = mo; const de = document.documentElement; const gap = mo ? Math.max(0, window.innerWidth - de.clientWidth) : 0; de.style.overflow = mo ? 'hidden' : ''; document.body.style.overflow = mo ? 'hidden' : ''; document.body.style.paddingRight = gap ? gap + 'px' : ''; }
     return {
       modal: !!(this.state && this.state.modal), sent: !!(this.state && this.state.sent), notSent: !(this.state && this.state.sent),
       openModal: () => { this._popped = true; this.setState({ modal: true, sent: false, paused: true }); }, closeModal: () => this.setState({ modal: false }), bookNow: () => this.setState({ sent: true }),
       setBug: this._setBug || (this._setBug = (el) => { this._bug = el; }),
-      s0: sl === 0, s1: sl === 1, s2: sl === 2, formDisplay: sl === 1 ? 'none' : 'flex', dots: dots, prev: goTo(sl - 1), next: goTo(sl + 1),
+      s0: sl === 0, s1: sl === 1, s2: sl === 2, v0: sl === 0 ? 'visible' : 'hidden', v1: sl === 1 ? 'visible' : 'hidden', v2: sl === 2 ? 'visible' : 'hidden', o0: sl === 0 ? 1 : 0, o1: sl === 1 ? 1 : 0, o2: sl === 2 ? 1 : 0, h0: sl === 0 ? 'false' : 'true', h1: sl === 1 ? 'false' : 'true', h2: sl === 2 ? 'false' : 'true', formDisplay: 'flex', dots: dots, prev: goTo(sl - 1), next: goTo(sl + 1),
       accent: this.props.accent ?? '#FFD200',
       accentText: this.light(this.props.accent ?? '#FFD200') ? '#5A1A20' : '#FFFFFF',
       pests: [
