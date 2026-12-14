@@ -13,7 +13,8 @@ body{margin:0;background:#F7F2E8}
 a{color:#5A1A20}a:hover{color:#B3262F}
 h1,h2,h3{font-family:'Zilla Slab',Georgia,serif;margin:0}
 p{margin:0}
-@media (max-width:700px){.sh{font-size:40px !important;line-height:1.08 !important}.rv{display:grid !important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px !important}.rvc{padding:14px 12px !important;gap:5px !important;border-radius:12px !important}.rv-n{font-size:30px !important}.rv-s{font-size:12px !important}.rv-q{font-size:15px !important;line-height:1.3 !important}.rv-a{font-size:12px !important}.rv-st{font-size:17px !important;letter-spacing:2px !important}}
+@media (min-width:701px){.rv-x{display:none !important}}
+@media (max-width:700px){.nav-rv{display:none !important}.slw{align-items:start !important}.sh{font-size:40px !important;line-height:1.08 !important}.rv{display:grid !important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px !important}.rvc{padding:14px 12px !important;gap:5px !important;border-radius:12px !important}.rv-n{font-size:30px !important}.rv-s{font-size:12px !important}.rv-q{font-size:15px !important;line-height:1.3 !important}.rv-a{font-size:12px !important}.rv-st{font-size:17px !important;letter-spacing:2px !important}}
 .hero-bg{background:#4E161C url(/img/9432755f1d4eae4022b730c9c09e9291.jpg) center bottom/cover no-repeat}
 .photo-cap{position:absolute;left:0;right:0;bottom:0;padding:70px 0 22px;background:linear-gradient(0deg,rgba(62,16,21,.9),rgba(62,16,21,0))}
 .bug{position:absolute;left:0;top:0;width:110px;height:106px;z-index:1;cursor:pointer;background:none;border:0;padding:0;transition:transform .2s linear,clip-path .2s linear;will-change:transform}
@@ -76,6 +77,7 @@ p{margin:0}
 <a href="#seasons" style="text-decoration: none">Seasonal Calendar</a>
 <a href="/our-story" style="text-decoration: none">Our Story</a>
 <a href="/service-area" style="text-decoration: none">Service Area</a>
+<a class="nav-rv" href="#reviews" style="text-decoration: none">Reviews</a>
 </nav>
 <a href="tel:5409898188" style="background: {{accent}}; color: {{accentText}}; border: 2px solid #5A1A20; text-decoration: none; font-weight: 700; padding: 14px 22px; border-radius: 8px; font-size: 16px">Call (540) 989-8188</a>
 </div>
@@ -84,7 +86,7 @@ p{margin:0}
 <section class="hero-bg" style="color: #F7F2E8; position: relative; overflow: hidden; border-top: 4px solid #FFD200">
 <div style="position: relative; max-width: 1200px; margin: 0 auto; padding: 44px 24px 52px; min-height: 560px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
 <div style="flex: 1 1 500px; min-width: 0; display: flex; flex-direction: column; gap: 26px">
-<div style="min-height: 450px; display: grid; grid-template-columns: minmax(0, 1fr); align-items: start">
+<div class="slw" style="min-height: 450px; display: grid; grid-template-columns: minmax(0, 1fr); align-items: center">
 <div aria-hidden="{{ h0 }}" style="grid-area: 1 / 1; visibility: {{ v0 }}; opacity: {{ o0 }}; transition: opacity .45s ease; display: flex; flex-direction: column; gap: 22px">
 <span style="display: inline-block; align-self: flex-start; border: 1px solid #C9A86A; color: #E9D3A3; padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase">Hometown pest control · Est. 1969</span>
 <h1 class="sh" style="font-size: 48px; line-height: 1.05; font-weight: 700">Roanoke's hometown exterminators. Family run for over 55 years.</h1>
@@ -100,26 +102,26 @@ p{margin:0}
 <div aria-hidden="{{ h1 }}" style="grid-area: 1 / 1; visibility: {{ v1 }}; opacity: {{ o1 }}; transition: opacity .45s ease; display: flex; flex-direction: column; gap: 22px">
 <span style="display: inline-block; align-self: flex-start; border: 1px solid #C9A86A; color: #E9D3A3; padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase">Rated by your neighbors</span>
 <h2 class="sh" style="font-size: 48px; line-height: 1.05; font-weight: 700">Trusted across the Roanoke Valley.</h2>
-<div class="rv" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
-<div class="rvc" style="background: #FFFDF8; color: #22261F; border-radius: 14px; border-top: 4px solid #FFD200; padding: 20px 22px; display: flex; flex-direction: column; gap: 8px">
+<div class="rv" style="display: flex; flex-wrap: wrap; gap: 18px">
+<div class="rvc" style="flex: 1 1 300px; background: #FFFDF8; color: #22261F; border-radius: 14px; border-top: 4px solid #FFD200; padding: 26px; display: flex; flex-direction: column; gap: 10px">
 <span style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #5E5A4F">Google</span>
-<div style="display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 14px"><span class="rv-n" style="font-family: 'Zilla Slab', Georgia, serif; font-size: 44px; font-weight: 700; line-height: 1; color: #5A1A20"><span style="color: #D9A431">★</span> 4.4</span><span class="rv-s" style="font-size: 16px; color: #5E5A4F">out of 5 · 36 reviews</span></div>
-<p class="rv-q" style="font-family: 'Zilla Slab', Georgia, serif; font-size: 19px; line-height: 1.4; color: #5A1A20">"He is very trustworthy and dependable."</p>
+<div style="display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 14px"><span class="rv-n" style="font-family: 'Zilla Slab', Georgia, serif; font-size: 52px; font-weight: 700; line-height: 1; color: #5A1A20"><span style="color: #D9A431">★</span> 4.4</span><span class="rv-s" style="font-size: 16px; color: #5E5A4F">out of 5 · 36 reviews</span></div>
+<p class="rv-q" style="font-family: 'Zilla Slab', Georgia, serif; font-size: 21px; line-height: 1.4; color: #5A1A20">"He is very trustworthy and dependable."</p>
 <span class="rv-a" style="font-size: 14px; color: #5E5A4F">Sherry Y., Google review</span>
-</div><div class="rvc" style="background: #FFFDF8; color: #22261F; border-radius: 14px; border-top: 4px solid #FFD200; padding: 20px 22px; display: flex; flex-direction: column; gap: 8px">
+</div><div class="rvc" style="flex: 1 1 300px; background: #FFFDF8; color: #22261F; border-radius: 14px; border-top: 4px solid #FFD200; padding: 26px; display: flex; flex-direction: column; gap: 10px">
 <span style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #5E5A4F">Angi</span>
-<div style="display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 14px"><span class="rv-n" style="font-family: 'Zilla Slab', Georgia, serif; font-size: 44px; font-weight: 700; line-height: 1; color: #5A1A20"><span style="color: #D9A431">★</span> 4.8</span><span class="rv-s" style="font-size: 16px; color: #5E5A4F">out of 5 · 18 reviews</span></div>
-<p class="rv-q" style="font-family: 'Zilla Slab', Georgia, serif; font-size: 19px; line-height: 1.4; color: #5A1A20">"Perdue is now on speed dial!"</p>
+<div style="display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 14px"><span class="rv-n" style="font-family: 'Zilla Slab', Georgia, serif; font-size: 52px; font-weight: 700; line-height: 1; color: #5A1A20"><span style="color: #D9A431">★</span> 4.8</span><span class="rv-s" style="font-size: 16px; color: #5E5A4F">out of 5 · 18 reviews</span></div>
+<p class="rv-q" style="font-family: 'Zilla Slab', Georgia, serif; font-size: 21px; line-height: 1.4; color: #5A1A20">"Perdue is now on speed dial!"</p>
 <span class="rv-a" style="font-size: 14px; color: #5E5A4F">Daphne P., Angi review</span>
-</div><div class="rvc" style="background: #FFFDF8; color: #22261F; border-radius: 14px; border-top: 4px solid #FFD200; padding: 20px 22px; display: flex; flex-direction: column; gap: 8px">
+</div><div class="rvc rv-x" style="flex: 1 1 300px; background: #FFFDF8; color: #22261F; border-radius: 14px; border-top: 4px solid #FFD200; padding: 26px; display: flex; flex-direction: column; gap: 10px">
 <span style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #5E5A4F">Google</span>
 <span class="rv-st" aria-label="5 out of 5 stars" style="color: #D9A431; font-size: 24px; letter-spacing: 3px; line-height: 1">★★★★★</span>
-<p class="rv-q" style="font-family: 'Zilla Slab', Georgia, serif; font-size: 19px; line-height: 1.4; color: #5A1A20">"It was a pleasure having Traece in our home."</p>
+<p class="rv-q" style="font-family: 'Zilla Slab', Georgia, serif; font-size: 21px; line-height: 1.4; color: #5A1A20">"It was a pleasure having Traece in our home."</p>
 <span class="rv-a" style="font-size: 14px; color: #5E5A4F">Lloyd P., Google review</span>
-</div><div class="rvc" style="background: #FFFDF8; color: #22261F; border-radius: 14px; border-top: 4px solid #FFD200; padding: 20px 22px; display: flex; flex-direction: column; gap: 8px">
+</div><div class="rvc rv-x" style="flex: 1 1 300px; background: #FFFDF8; color: #22261F; border-radius: 14px; border-top: 4px solid #FFD200; padding: 26px; display: flex; flex-direction: column; gap: 10px">
 <span style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #5E5A4F">Angi</span>
 <span class="rv-st" aria-label="5 out of 5 stars" style="color: #D9A431; font-size: 24px; letter-spacing: 3px; line-height: 1">★★★★★</span>
-<p class="rv-q" style="font-family: 'Zilla Slab', Georgia, serif; font-size: 19px; line-height: 1.4; color: #5A1A20">"They were professional, punctual, and very reasonably priced."</p>
+<p class="rv-q" style="font-family: 'Zilla Slab', Georgia, serif; font-size: 21px; line-height: 1.4; color: #5A1A20">"They were professional, punctual, and very reasonably priced."</p>
 <span class="rv-a" style="font-size: 14px; color: #5E5A4F">Vivian M., Angi review</span>
 </div>
 </div>
@@ -612,7 +614,7 @@ class Component extends DCLogic {
       modal: !!(this.state && this.state.modal), sent: !!(this.state && this.state.sent), notSent: !(this.state && this.state.sent),
       openModal: () => { this._popped = true; this.setState({ modal: true, sent: false, paused: true }); }, closeModal: () => this.setState({ modal: false }), bookNow: () => this.setState({ sent: true }),
       setBug: this._setBug || (this._setBug = (el) => { this._bug = el; }),
-      s0: sl === 0, s1: sl === 1, s2: sl === 2, v0: sl === 0 ? 'visible' : 'hidden', v1: sl === 1 ? 'visible' : 'hidden', v2: sl === 2 ? 'visible' : 'hidden', o0: sl === 0 ? 1 : 0, o1: sl === 1 ? 1 : 0, o2: sl === 2 ? 1 : 0, h0: sl === 0 ? 'false' : 'true', h1: sl === 1 ? 'false' : 'true', h2: sl === 2 ? 'false' : 'true', formDisplay: 'flex', dots: dots, prev: goTo(sl - 1), next: goTo(sl + 1),
+      s0: sl === 0, s1: sl === 1, s2: sl === 2, v0: sl === 0 ? 'visible' : 'hidden', v1: sl === 1 ? 'visible' : 'hidden', v2: sl === 2 ? 'visible' : 'hidden', o0: sl === 0 ? 1 : 0, o1: sl === 1 ? 1 : 0, o2: sl === 2 ? 1 : 0, h0: sl === 0 ? 'false' : 'true', h1: sl === 1 ? 'false' : 'true', h2: sl === 2 ? 'false' : 'true', formDisplay: (sl === 1 && !(typeof window !== 'undefined' && window.innerWidth < 820)) ? 'none' : 'flex', dots: dots, prev: goTo(sl - 1), next: goTo(sl + 1),
       accent: this.props.accent ?? '#FFD200',
       accentText: this.light(this.props.accent ?? '#FFD200') ? '#5A1A20' : '#FFFFFF',
       pests: [
