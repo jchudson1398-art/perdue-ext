@@ -491,7 +491,7 @@ class Component extends DCLogic {
     }
     this._t = setInterval(() => { const st = this.state || {}; if (!st.paused) this.setState({ slide: ((st.slide || 0) + 1) % 3 }); }, 6000);
     this._onScroll = (e) => {
-      const bug = this._bug; if (!bug) return; const root = bug.parentElement;
+      const bug = this._bug; if (!bug || this._lk) return; const root = bug.parentElement;
       let sc = document.scrollingElement || document.documentElement;
       if (e && e.target && e.target.nodeType === 1) { if (e.target.contains(root)) sc = e.target; else return; }
       const y = sc.scrollTop, vh = sc.clientHeight, max = sc.scrollHeight - vh;
@@ -607,7 +607,7 @@ class Component extends DCLogic {
     const NAMES = ['Welcome', 'Reviews', 'Meet the family'];
     const dots = NAMES.map((n, i) => ({ go: goTo(i), label: 'Show slide ' + (i + 1) + ': ' + n, w: i === sl ? '34px' : '12px', bg: i === sl ? '#FFD200' : 'rgba(247,242,232,0.5)' }));
     const mo = !!(this.state && this.state.modal);
-    if (typeof document !== 'undefined' && this._lk !== mo) { this._lk = mo; const de = document.documentElement; const gap = mo ? Math.max(0, window.innerWidth - de.clientWidth) : 0; de.style.overflow = mo ? 'hidden' : ''; document.body.style.overflow = mo ? 'hidden' : ''; document.body.style.paddingRight = gap ? gap + 'px' : ''; }
+    if (typeof document !== 'undefined' && this._lk !== mo) { this._lk = mo; const de = document.documentElement, bd = document.body; const site = !!document.getElementById('dc-root'); const gap = mo ? Math.max(0, window.innerWidth - de.clientWidth) : 0; if (mo) this._ly = window.pageYOffset || de.scrollTop || 0; de.style.overflow = mo ? 'hidden' : ''; bd.style.overflow = mo ? 'hidden' : ''; bd.style.paddingRight = gap ? gap + 'px' : ''; if (site) { if (mo) { bd.style.position = 'fixed'; bd.style.top = (-this._ly) + 'px'; bd.style.left = '0'; bd.style.right = '0'; bd.style.width = '100%'; } else { bd.style.position = ''; bd.style.top = ''; bd.style.left = ''; bd.style.right = ''; bd.style.width = ''; const sb = de.style.scrollBehavior; de.style.scrollBehavior = 'auto'; window.scrollTo(0, this._ly || 0); de.style.scrollBehavior = sb; } } }
     return {
       modal: !!(this.state && this.state.modal), sent: !!(this.state && this.state.sent), notSent: !(this.state && this.state.sent),
       openModal: () => { this._popped = true; this.setState({ modal: true, sent: false, paused: true }); }, closeModal: () => this.setState({ modal: false }), bookNow: () => this.setState({ sent: true }),
