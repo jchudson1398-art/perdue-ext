@@ -15,6 +15,18 @@ h1,h2,h3{font-family:'Zilla Slab',Georgia,serif;margin:0}
 p{margin:0}
 @media (min-width:701px){.rv-x{display:none !important}}
 @media (max-width:700px){.nav-rv{display:none !important}.slw{align-items:start !important}.sh{font-size:40px !important;line-height:1.08 !important}.rv{display:grid !important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px !important}.rvc{padding:14px 12px !important;gap:5px !important;border-radius:12px !important}.rv-n{font-size:30px !important}.rv-s{font-size:12px !important}.rv-q{font-size:15px !important;line-height:1.3 !important}.rv-a{font-size:12px !important}.rv-st{font-size:17px !important;letter-spacing:2px !important}}
+.snw{display:flex;align-items:center;gap:10px}
+.sn{display:flex;gap:10px;flex:1 1 auto;min-width:0;max-width:400px;margin-right:6px}
+.st{flex:1 1 0;min-width:0;min-height:44px;background:none;border:0;padding:8px 0 4px;cursor:pointer;display:flex;flex-direction:column;gap:8px;text-align:left;color:rgba(247,242,232,.62);font-family:Inter,Arial,sans-serif;font-size:13px;font-weight:600;letter-spacing:.02em;transition:color .2s}
+.st:hover{color:#F7F2E8}
+.st-b{display:block;height:4px;border-radius:2px;background:rgba(247,242,232,.28);overflow:hidden}
+.st-b i{display:block;height:100%;width:0;background:#FFD200;border-radius:2px}
+.st-t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st.on{color:#FFD200}
+.st.on .st-b i{width:100%}
+.st.run .st-b i{animation:stfill 6s linear both}
+@keyframes stfill{from{width:0}to{width:100%}}
+@media (prefers-reduced-motion:reduce){.st.run .st-b i{animation:none}}
 .hero-bg{background:#4E161C url(/img/9432755f1d4eae4022b730c9c09e9291.jpg) center bottom/cover no-repeat}
 .photo-cap{position:absolute;left:0;right:0;bottom:0;padding:70px 0 22px;background:linear-gradient(0deg,rgba(62,16,21,.9),rgba(62,16,21,0))}
 .bug{position:absolute;left:0;top:0;width:110px;height:106px;z-index:1;cursor:pointer;background:none;border:0;padding:0;transition:transform .2s linear,clip-path .2s linear;will-change:transform}
@@ -137,12 +149,14 @@ p{margin:0}
 <a href="#story" style="align-self: flex-start; background: {{accent}}; color: {{accentText}}; border: 2px solid #5A1A20; text-decoration: none; font-weight: 700; padding: 16px 26px; border-radius: 8px">Read our story</a>
 </div>
 </div>
-<div style="display: flex; align-items: center; gap: 10px">
-<button type="button" onClick="{{ prev }}" aria-label="Previous slide" style="width: 44px; height: 44px; border-radius: 50%; border: 2px solid #F7F2E8; background: transparent; color: #F7F2E8; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
+<div class="snw">
+<div class="sn">
 <sc-for list="{{ dots }}" as="d" hint-placeholder-count="3">
-<button type="button" onClick="{{ d.go }}" aria-label="{{ d.label }}" style="width: 44px; height: 44px; border: 0; background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0"><span style="width: {{ d.w }}; height: 12px; border-radius: 999px; background: {{ d.bg }}; display: block"></span></button>
+<button type="button" class="{{ d.cls }}" onClick="{{ d.go }}" aria-label="{{ d.label }}"><span class="st-b"><i></i></span><span class="st-t">{{ d.name }}</span></button>
 </sc-for>
-<button type="button" onClick="{{ next }}" aria-label="Next slide" style="width: 44px; height: 44px; border-radius: 50%; border: 2px solid #F7F2E8; background: transparent; color: #F7F2E8; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></button>
+</div>
+<button type="button" onClick="{{ prev }}" aria-label="Previous slide" style="width: 40px; height: 40px; flex: 0 0 auto; border-radius: 50%; border: 2px solid rgba(247,242,232,0.75); background: transparent; color: #F7F2E8; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
+<button type="button" onClick="{{ next }}" aria-label="Next slide" style="width: 40px; height: 40px; flex: 0 0 auto; border-radius: 50%; border: 2px solid rgba(247,242,232,0.75); background: transparent; color: #F7F2E8; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></button>
 </div>
 </div>
 <form id="estimate" style="flex: 1 1 340px; min-width: 0; background: #FFFDF8; color: #22261F; border-radius: 14px; border-top: 4px solid #FFD200; box-shadow: 0 14px 34px rgba(30,8,11,0.35); padding: 28px; display: {{formDisplay}}; flex-direction: column; gap: 14px">
@@ -607,7 +621,8 @@ class Component extends DCLogic {
     const sl = ((this.state && this.state.slide) || 0) % 3;
     const goTo = (i) => () => this.setState({ slide: (i + 3) % 3, paused: true });
     const NAMES = ['Welcome', 'Reviews', 'Meet the family'];
-    const dots = NAMES.map((n, i) => ({ go: goTo(i), label: 'Show slide ' + (i + 1) + ': ' + n, w: i === sl ? '34px' : '12px', bg: i === sl ? '#FFD200' : 'rgba(247,242,232,0.5)' }));
+    const SNAMES = ['Welcome', 'Reviews', 'Our family']; const pz = !!(this.state && this.state.paused);
+    const dots = NAMES.map((n, i) => ({ go: goTo(i), label: 'Show slide ' + (i + 1) + ': ' + n, name: SNAMES[i], cls: i === sl ? (pz ? 'st on' : 'st on run') : 'st' }));
     const mo = !!(this.state && this.state.modal);
     if (typeof document !== 'undefined' && this._lk !== mo) { this._lk = mo; const de = document.documentElement, bd = document.body; const site = !!document.getElementById('dc-root'); const gap = mo ? Math.max(0, window.innerWidth - de.clientWidth) : 0; if (mo) this._ly = window.pageYOffset || de.scrollTop || 0; de.style.overflow = mo ? 'hidden' : ''; bd.style.overflow = mo ? 'hidden' : ''; bd.style.paddingRight = gap ? gap + 'px' : ''; if (site) { if (mo) { bd.style.position = 'fixed'; bd.style.top = (-this._ly) + 'px'; bd.style.left = '0'; bd.style.right = '0'; bd.style.width = '100%'; } else { bd.style.position = ''; bd.style.top = ''; bd.style.left = ''; bd.style.right = ''; bd.style.width = ''; const sb = de.style.scrollBehavior; de.style.scrollBehavior = 'auto'; window.scrollTo(0, this._ly || 0); de.style.scrollBehavior = sb; } } }
     return {
