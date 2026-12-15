@@ -102,7 +102,7 @@ p{margin:0}
 <div aria-hidden="{{ h1 }}" style="grid-area: 1 / 1; visibility: {{ v1 }}; opacity: {{ o1 }}; transition: opacity .45s ease; display: flex; flex-direction: column; gap: 22px">
 <span style="display: inline-block; align-self: flex-start; border: 1px solid #C9A86A; color: #E9D3A3; padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase">Rated by your neighbors</span>
 <h2 class="sh" style="font-size: 48px; line-height: 1.05; font-weight: 700">Trusted across the Roanoke Valley.</h2>
-<div class="rv" style="display: flex; flex-wrap: wrap; gap: 18px">
+<div class="rv" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px">
 <div class="rvc" style="flex: 1 1 300px; background: #FFFDF8; color: #22261F; border-radius: 14px; border-top: 4px solid #FFD200; padding: 26px; display: flex; flex-direction: column; gap: 10px">
 <span style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #5E5A4F">Google</span>
 <div style="display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 14px"><span class="rv-n" style="font-family: 'Zilla Slab', Georgia, serif; font-size: 52px; font-weight: 700; line-height: 1; color: #5A1A20"><span style="color: #D9A431">★</span> 4.4</span><span class="rv-s" style="font-size: 16px; color: #5E5A4F">out of 5 · 36 reviews</span></div>
@@ -614,7 +614,7 @@ class Component extends DCLogic {
       modal: !!(this.state && this.state.modal), sent: !!(this.state && this.state.sent), notSent: !(this.state && this.state.sent),
       openModal: () => { this._popped = true; this.setState({ modal: true, sent: false, paused: true }); }, closeModal: () => this.setState({ modal: false }), bookNow: () => this.setState({ sent: true }),
       setBug: this._setBug || (this._setBug = (el) => { this._bug = el; }),
-      s0: sl === 0, s1: sl === 1, s2: sl === 2, v0: sl === 0 ? 'visible' : 'hidden', v1: sl === 1 ? 'visible' : 'hidden', v2: sl === 2 ? 'visible' : 'hidden', o0: sl === 0 ? 1 : 0, o1: sl === 1 ? 1 : 0, o2: sl === 2 ? 1 : 0, h0: sl === 0 ? 'false' : 'true', h1: sl === 1 ? 'false' : 'true', h2: sl === 2 ? 'false' : 'true', formDisplay: (sl === 1 && !(typeof window !== 'undefined' && window.innerWidth < 820)) ? 'none' : 'flex', dots: dots, prev: goTo(sl - 1), next: goTo(sl + 1),
+      s0: sl === 0, s1: sl === 1, s2: sl === 2, v0: sl === 0 ? 'visible' : 'hidden', v1: sl === 1 ? 'visible' : 'hidden', v2: sl === 2 ? 'visible' : 'hidden', o0: sl === 0 ? 1 : 0, o1: sl === 1 ? 1 : 0, o2: sl === 2 ? 1 : 0, h0: sl === 0 ? 'false' : 'true', h1: sl === 1 ? 'false' : 'true', h2: sl === 2 ? 'false' : 'true', formDisplay: 'flex', dots: dots, prev: goTo(sl - 1), next: goTo(sl + 1),
       accent: this.props.accent ?? '#FFD200',
       accentText: this.light(this.props.accent ?? '#FFD200') ? '#5A1A20' : '#FFFFFF',
       pests: [
